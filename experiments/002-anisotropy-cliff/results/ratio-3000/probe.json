@@ -1,0 +1,2146 @@
+{
+  "config": "ratio-3000",
+  "weights": "/home/sunkencity999/builds/nedo/checkpoints/2026-12-05.pt",
+  "settle_steps": 150,
+  "probe_iterations": 60,
+  "learned": [
+    {
+      "iteration": 0,
+      "energy": 12.838930130004883,
+      "grad_norm": 274.6746520996094,
+      "grad_inf": 34.404075622558594,
+      "terms": {
+        "inertia": 1.578504452481866e-05,
+        "stretching": 0.0,
+        "bending": 0.0340145006775856,
+        "gravity": 1.275100588798523,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.06455165147781372,
+        "cloth_friction": 0.022118885070085526,
+        "ortho_membrane": 11.44312858581543
+      }
+    },
+    {
+      "iteration": 1,
+      "energy": 12.747568130493164,
+      "grad_norm": 204.5145263671875,
+      "grad_inf": 27.92209243774414,
+      "terms": {
+        "inertia": 2.6114641514141113e-05,
+        "stretching": 0.0,
+        "bending": 0.033975254744291306,
+        "gravity": 1.2751076221466064,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.060623422265052795,
+        "cloth_friction": 0.020471394062042236,
+        "ortho_membrane": 11.357364654541016
+      }
+    },
+    {
+      "iteration": 2,
+      "energy": 12.6702241897583,
+      "grad_norm": 113.1074447631836,
+      "grad_inf": 16.41861343383789,
+      "terms": {
+        "inertia": 3.8978876546025276e-05,
+        "stretching": 0.0,
+        "bending": 0.03394579514861107,
+        "gravity": 1.2751133441925049,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.058529969304800034,
+        "cloth_friction": 0.01911471039056778,
+        "ortho_membrane": 11.28348159790039
+      }
+    },
+    {
+      "iteration": 3,
+      "energy": 12.630452156066895,
+      "grad_norm": 77.19935607910156,
+      "grad_inf": 9.186793327331543,
+      "terms": {
+        "inertia": 6.191995635163039e-05,
+        "stretching": 0.0,
+        "bending": 0.03391459211707115,
+        "gravity": 1.2751200199127197,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05625791847705841,
+        "cloth_friction": 0.01730639860033989,
+        "ortho_membrane": 11.247791290283203
+      }
+    },
+    {
+      "iteration": 4,
+      "energy": 12.61014175415039,
+      "grad_norm": 75.6221923828125,
+      "grad_inf": 9.86778450012207,
+      "terms": {
+        "inertia": 9.170931298285723e-05,
+        "stretching": 0.0,
+        "bending": 0.03388945758342743,
+        "gravity": 1.2751269340515137,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05458926036953926,
+        "cloth_friction": 0.016264989972114563,
+        "ortho_membrane": 11.230178833007812
+      }
+    },
+    {
+      "iteration": 5,
+      "energy": 12.588028907775879,
+      "grad_norm": 61.16689682006836,
+      "grad_inf": 5.94012451171875,
+      "terms": {
+        "inertia": 0.00013128897990100086,
+        "stretching": 0.0,
+        "bending": 0.03387697413563728,
+        "gravity": 1.2751339673995972,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05317174643278122,
+        "cloth_friction": 0.015549743548035622,
+        "ortho_membrane": 11.210165023803711
+      }
+    },
+    {
+      "iteration": 6,
+      "energy": 12.564313888549805,
+      "grad_norm": 62.49163818359375,
+      "grad_inf": 4.930480480194092,
+      "terms": {
+        "inertia": 0.00019674857321660966,
+        "stretching": 0.0,
+        "bending": 0.0338670052587986,
+        "gravity": 1.2751426696777344,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.051657382398843765,
+        "cloth_friction": 0.0148553978651762,
+        "ortho_membrane": 11.188594818115234
+      }
+    },
+    {
+      "iteration": 7,
+      "energy": 12.540243148803711,
+      "grad_norm": 82.12757110595703,
+      "grad_inf": 8.34625244140625,
+      "terms": {
+        "inertia": 0.00030239252373576164,
+        "stretching": 0.0,
+        "bending": 0.03385200351476669,
+        "gravity": 1.2751531600952148,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.050083305686712265,
+        "cloth_friction": 0.014177708886563778,
+        "ortho_membrane": 11.166674613952637
+      }
+    },
+    {
+      "iteration": 8,
+      "energy": 12.513599395751953,
+      "grad_norm": 93.29131317138672,
+      "grad_inf": 8.70781421661377,
+      "terms": {
+        "inertia": 0.0004514998581726104,
+        "stretching": 0.0,
+        "bending": 0.03384117782115936,
+        "gravity": 1.2751646041870117,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04883310943841934,
+        "cloth_friction": 0.013966577127575874,
+        "ortho_membrane": 11.141342163085938
+      }
+    },
+    {
+      "iteration": 9,
+      "energy": 12.485000610351562,
+      "grad_norm": 94.13179779052734,
+      "grad_inf": 8.322172164916992,
+      "terms": {
+        "inertia": 0.0006433357484638691,
+        "stretching": 0.0,
+        "bending": 0.03382224217057228,
+        "gravity": 1.2751762866973877,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04807663708925247,
+        "cloth_friction": 0.01377075631171465,
+        "ortho_membrane": 11.113511085510254
+      }
+    },
+    {
+      "iteration": 10,
+      "energy": 12.461236000061035,
+      "grad_norm": 102.26871490478516,
+      "grad_inf": 16.227502822875977,
+      "terms": {
+        "inertia": 0.0008696903241798282,
+        "stretching": 0.0,
+        "bending": 0.03380581736564636,
+        "gravity": 1.2751879692077637,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04726531356573105,
+        "cloth_friction": 0.01339755766093731,
+        "ortho_membrane": 11.090709686279297
+      }
+    },
+    {
+      "iteration": 11,
+      "energy": 12.434415817260742,
+      "grad_norm": 94.14754486083984,
+      "grad_inf": 8.246387481689453,
+      "terms": {
+        "inertia": 0.0011044868733733892,
+        "stretching": 0.0,
+        "bending": 0.03379495069384575,
+        "gravity": 1.2751991748809814,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.046490803360939026,
+        "cloth_friction": 0.013070915825664997,
+        "ortho_membrane": 11.0647554397583
+      }
+    },
+    {
+      "iteration": 12,
+      "energy": 12.411413192749023,
+      "grad_norm": 91.0824203491211,
+      "grad_inf": 8.956460952758789,
+      "terms": {
+        "inertia": 0.0013560516526922584,
+        "stretching": 0.0,
+        "bending": 0.0337836891412735,
+        "gravity": 1.2752104997634888,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04616772383451462,
+        "cloth_friction": 0.01302918791770935,
+        "ortho_membrane": 11.041866302490234
+      }
+    },
+    {
+      "iteration": 13,
+      "energy": 12.391369819641113,
+      "grad_norm": 92.99051666259766,
+      "grad_inf": 8.148786544799805,
+      "terms": {
+        "inertia": 0.0016192012699320912,
+        "stretching": 0.0,
+        "bending": 0.033771783113479614,
+        "gravity": 1.275221586227417,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04596072435379028,
+        "cloth_friction": 0.013018650934100151,
+        "ortho_membrane": 11.021778106689453
+      }
+    },
+    {
+      "iteration": 14,
+      "energy": 12.370162010192871,
+      "grad_norm": 90.09285736083984,
+      "grad_inf": 11.911175727844238,
+      "terms": {
+        "inertia": 0.0019025716464966536,
+        "stretching": 0.0,
+        "bending": 0.033759746700525284,
+        "gravity": 1.2752324342727661,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.046004120260477066,
+        "cloth_friction": 0.013187667354941368,
+        "ortho_membrane": 11.000075340270996
+      }
+    },
+    {
+      "iteration": 15,
+      "energy": 12.349889755249023,
+      "grad_norm": 86.47198486328125,
+      "grad_inf": 7.619609832763672,
+      "terms": {
+        "inertia": 0.0021694889292120934,
+        "stretching": 0.0,
+        "bending": 0.03375192731618881,
+        "gravity": 1.2752429246902466,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.0452188104391098,
+        "cloth_friction": 0.012826680205762386,
+        "ortho_membrane": 10.980679512023926
+      }
+    },
+    {
+      "iteration": 16,
+      "energy": 12.330856323242188,
+      "grad_norm": 81.53160095214844,
+      "grad_inf": 9.070770263671875,
+      "terms": {
+        "inertia": 0.0024362578988075256,
+        "stretching": 0.0,
+        "bending": 0.03374503552913666,
+        "gravity": 1.2752535343170166,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04482495039701462,
+        "cloth_friction": 0.012600838206708431,
+        "ortho_membrane": 10.961996078491211
+      }
+    },
+    {
+      "iteration": 17,
+      "energy": 12.311901092529297,
+      "grad_norm": 76.50871276855469,
+      "grad_inf": 7.443219184875488,
+      "terms": {
+        "inertia": 0.002718240488320589,
+        "stretching": 0.0,
+        "bending": 0.033737458288669586,
+        "gravity": 1.2752646207809448,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04459669440984726,
+        "cloth_friction": 0.01262573804706335,
+        "ortho_membrane": 10.94295883178711
+      }
+    },
+    {
+      "iteration": 18,
+      "energy": 12.294906616210938,
+      "grad_norm": 80.06005859375,
+      "grad_inf": 6.724076747894287,
+      "terms": {
+        "inertia": 0.0030304393731057644,
+        "stretching": 0.0,
+        "bending": 0.03373409062623978,
+        "gravity": 1.2752764225006104,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04438775032758713,
+        "cloth_friction": 0.012622252106666565,
+        "ortho_membrane": 10.92585563659668
+      }
+    },
+    {
+      "iteration": 19,
+      "energy": 12.276822090148926,
+      "grad_norm": 77.97663879394531,
+      "grad_inf": 8.57322883605957,
+      "terms": {
+        "inertia": 0.0033432049676775932,
+        "stretching": 0.0,
+        "bending": 0.0337255522608757,
+        "gravity": 1.2752881050109863,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04405069351196289,
+        "cloth_friction": 0.012692717835307121,
+        "ortho_membrane": 10.907721519470215
+      }
+    },
+    {
+      "iteration": 20,
+      "energy": 12.25992202758789,
+      "grad_norm": 81.34349822998047,
+      "grad_inf": 7.418388843536377,
+      "terms": {
+        "inertia": 0.00367800728417933,
+        "stretching": 0.0,
+        "bending": 0.03372317925095558,
+        "gravity": 1.275299310684204,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04378832131624222,
+        "cloth_friction": 0.012605927884578705,
+        "ortho_membrane": 10.890827178955078
+      }
+    },
+    {
+      "iteration": 21,
+      "energy": 12.243417739868164,
+      "grad_norm": 86.97212219238281,
+      "grad_inf": 9.024251937866211,
+      "terms": {
+        "inertia": 0.0040342677384614944,
+        "stretching": 0.0,
+        "bending": 0.033720407634973526,
+        "gravity": 1.2753114700317383,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04352855309844017,
+        "cloth_friction": 0.012489249929785728,
+        "ortho_membrane": 10.874334335327148
+      }
+    },
+    {
+      "iteration": 22,
+      "energy": 12.226179122924805,
+      "grad_norm": 82.40475463867188,
+      "grad_inf": 11.107170104980469,
+      "terms": {
+        "inertia": 0.004383954219520092,
+        "stretching": 0.0,
+        "bending": 0.03372041881084442,
+        "gravity": 1.2753231525421143,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04316557198762894,
+        "cloth_friction": 0.01260232925415039,
+        "ortho_membrane": 10.856983184814453
+      }
+    },
+    {
+      "iteration": 23,
+      "energy": 12.209983825683594,
+      "grad_norm": 77.82128143310547,
+      "grad_inf": 8.975669860839844,
+      "terms": {
+        "inertia": 0.0047204275615513325,
+        "stretching": 0.0,
+        "bending": 0.03371627628803253,
+        "gravity": 1.275334119796753,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04306602478027344,
+        "cloth_friction": 0.012571319006383419,
+        "ortho_membrane": 10.840575218200684
+      }
+    },
+    {
+      "iteration": 24,
+      "energy": 12.194291114807129,
+      "grad_norm": 69.98331451416016,
+      "grad_inf": 5.970319747924805,
+      "terms": {
+        "inertia": 0.005043786019086838,
+        "stretching": 0.0,
+        "bending": 0.033706460148096085,
+        "gravity": 1.2753448486328125,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04270553216338158,
+        "cloth_friction": 0.012636369094252586,
+        "ortho_membrane": 10.824853897094727
+      }
+    },
+    {
+      "iteration": 25,
+      "energy": 12.180015563964844,
+      "grad_norm": 69.43297576904297,
+      "grad_inf": 6.383805751800537,
+      "terms": {
+        "inertia": 0.005397372879087925,
+        "stretching": 0.0,
+        "bending": 0.033701762557029724,
+        "gravity": 1.275356411933899,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04265750199556351,
+        "cloth_friction": 0.012988615781068802,
+        "ortho_membrane": 10.809913635253906
+      }
+    },
+    {
+      "iteration": 26,
+      "energy": 12.16693115234375,
+      "grad_norm": 75.05091094970703,
+      "grad_inf": 7.360832214355469,
+      "terms": {
+        "inertia": 0.005757694132626057,
+        "stretching": 0.0,
+        "bending": 0.033692046999931335,
+        "gravity": 1.2753677368164062,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04246413707733154,
+        "cloth_friction": 0.012971781194210052,
+        "ortho_membrane": 10.796677589416504
+      }
+    },
+    {
+      "iteration": 27,
+      "energy": 12.15270709991455,
+      "grad_norm": 71.22068786621094,
+      "grad_inf": 6.634443759918213,
+      "terms": {
+        "inertia": 0.006114817224442959,
+        "stretching": 0.0,
+        "bending": 0.03367950767278671,
+        "gravity": 1.275378942489624,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04226239398121834,
+        "cloth_friction": 0.012799177318811417,
+        "ortho_membrane": 10.782472610473633
+      }
+    },
+    {
+      "iteration": 28,
+      "energy": 12.13864517211914,
+      "grad_norm": 70.75825500488281,
+      "grad_inf": 7.472651958465576,
+      "terms": {
+        "inertia": 0.006497605238109827,
+        "stretching": 0.0,
+        "bending": 0.03366725891828537,
+        "gravity": 1.2753912210464478,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04200567305088043,
+        "cloth_friction": 0.012859908863902092,
+        "ortho_membrane": 10.768223762512207
+      }
+    },
+    {
+      "iteration": 29,
+      "energy": 12.125127792358398,
+      "grad_norm": 71.3662338256836,
+      "grad_inf": 6.442644119262695,
+      "terms": {
+        "inertia": 0.006892289966344833,
+        "stretching": 0.0,
+        "bending": 0.03365463763475418,
+        "gravity": 1.2754030227661133,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.041577570140361786,
+        "cloth_friction": 0.012927200645208359,
+        "ortho_membrane": 10.75467300415039
+      }
+    },
+    {
+      "iteration": 30,
+      "energy": 12.111810684204102,
+      "grad_norm": 72.28546142578125,
+      "grad_inf": 9.250805854797363,
+      "terms": {
+        "inertia": 0.007291415706276894,
+        "stretching": 0.0,
+        "bending": 0.03364133834838867,
+        "gravity": 1.2754149436950684,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04106559231877327,
+        "cloth_friction": 0.012978115119040012,
+        "ortho_membrane": 10.741419792175293
+      }
+    },
+    {
+      "iteration": 31,
+      "energy": 12.09953498840332,
+      "grad_norm": 74.4009017944336,
+      "grad_inf": 6.893874168395996,
+      "terms": {
+        "inertia": 0.007689415477216244,
+        "stretching": 0.0,
+        "bending": 0.03363115340471268,
+        "gravity": 1.2754266262054443,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04089317098259926,
+        "cloth_friction": 0.013301001861691475,
+        "ortho_membrane": 10.728593826293945
+      }
+    },
+    {
+      "iteration": 32,
+      "energy": 12.086474418640137,
+      "grad_norm": 71.51349639892578,
+      "grad_inf": 8.500686645507812,
+      "terms": {
+        "inertia": 0.008077837526798248,
+        "stretching": 0.0,
+        "bending": 0.03361915796995163,
+        "gravity": 1.2754381895065308,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04072883725166321,
+        "cloth_friction": 0.013340149074792862,
+        "ortho_membrane": 10.715270042419434
+      }
+    },
+    {
+      "iteration": 33,
+      "energy": 12.073822021484375,
+      "grad_norm": 67.42906188964844,
+      "grad_inf": 9.195661544799805,
+      "terms": {
+        "inertia": 0.008457801304757595,
+        "stretching": 0.0,
+        "bending": 0.0336092934012413,
+        "gravity": 1.2754496335983276,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.0405665822327137,
+        "cloth_friction": 0.013574560172855854,
+        "ortho_membrane": 10.702163696289062
+      }
+    },
+    {
+      "iteration": 34,
+      "energy": 12.062597274780273,
+      "grad_norm": 68.64759063720703,
+      "grad_inf": 8.233743667602539,
+      "terms": {
+        "inertia": 0.008850574493408203,
+        "stretching": 0.0,
+        "bending": 0.03360295668244362,
+        "gravity": 1.275460958480835,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04067119210958481,
+        "cloth_friction": 0.013805406168103218,
+        "ortho_membrane": 10.690206527709961
+      }
+    },
+    {
+      "iteration": 35,
+      "energy": 12.05034351348877,
+      "grad_norm": 65.21724700927734,
+      "grad_inf": 7.292270660400391,
+      "terms": {
+        "inertia": 0.009244773536920547,
+        "stretching": 0.0,
+        "bending": 0.033592112362384796,
+        "gravity": 1.2754721641540527,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.040313854813575745,
+        "cloth_friction": 0.013652129098773003,
+        "ortho_membrane": 10.678068161010742
+      }
+    },
+    {
+      "iteration": 36,
+      "energy": 12.038747787475586,
+      "grad_norm": 65.74116516113281,
+      "grad_inf": 6.324896812438965,
+      "terms": {
+        "inertia": 0.009641959331929684,
+        "stretching": 0.0,
+        "bending": 0.033585887402296066,
+        "gravity": 1.2754833698272705,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.040029965341091156,
+        "cloth_friction": 0.01353468932211399,
+        "ortho_membrane": 10.666471481323242
+      }
+    },
+    {
+      "iteration": 37,
+      "energy": 12.027095794677734,
+      "grad_norm": 66.5995864868164,
+      "grad_inf": 10.152289390563965,
+      "terms": {
+        "inertia": 0.010067006573081017,
+        "stretching": 0.0,
+        "bending": 0.03357914090156555,
+        "gravity": 1.275494933128357,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.039884667843580246,
+        "cloth_friction": 0.013649702072143555,
+        "ortho_membrane": 10.654420852661133
+      }
+    },
+    {
+      "iteration": 38,
+      "energy": 12.015317916870117,
+      "grad_norm": 66.44718170166016,
+      "grad_inf": 6.005176544189453,
+      "terms": {
+        "inertia": 0.010488087311387062,
+        "stretching": 0.0,
+        "bending": 0.03357245773077011,
+        "gravity": 1.2755064964294434,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.039743177592754364,
+        "cloth_friction": 0.01365660596638918,
+        "ortho_membrane": 10.642351150512695
+      }
+    },
+    {
+      "iteration": 39,
+      "energy": 12.003864288330078,
+      "grad_norm": 67.31780242919922,
+      "grad_inf": 6.380566596984863,
+      "terms": {
+        "inertia": 0.010920792818069458,
+        "stretching": 0.0,
+        "bending": 0.03356728330254555,
+        "gravity": 1.2755181789398193,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.039665672928094864,
+        "cloth_friction": 0.013781636953353882,
+        "ortho_membrane": 10.630411148071289
+      }
+    },
+    {
+      "iteration": 40,
+      "energy": 11.992181777954102,
+      "grad_norm": 66.21525573730469,
+      "grad_inf": 6.572744369506836,
+      "terms": {
+        "inertia": 0.011361498385667801,
+        "stretching": 0.0,
+        "bending": 0.03355690464377403,
+        "gravity": 1.2755299806594849,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.039482906460762024,
+        "cloth_friction": 0.013787556439638138,
+        "ortho_membrane": 10.618462562561035
+      }
+    },
+    {
+      "iteration": 41,
+      "energy": 11.983362197875977,
+      "grad_norm": 75.09115600585938,
+      "grad_inf": 15.445064544677734,
+      "terms": {
+        "inertia": 0.011798558756709099,
+        "stretching": 0.0,
+        "bending": 0.03355314955115318,
+        "gravity": 1.2755413055419922,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03933856636285782,
+        "cloth_friction": 0.013774709776043892,
+        "ortho_membrane": 10.609355926513672
+      }
+    },
+    {
+      "iteration": 42,
+      "energy": 11.971494674682617,
+      "grad_norm": 70.51981353759766,
+      "grad_inf": 11.585479736328125,
+      "terms": {
+        "inertia": 0.012221761047840118,
+        "stretching": 0.0,
+        "bending": 0.033546507358551025,
+        "gravity": 1.2755522727966309,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.039099983870983124,
+        "cloth_friction": 0.013996507041156292,
+        "ortho_membrane": 10.597077369689941
+      }
+    },
+    {
+      "iteration": 43,
+      "energy": 11.960488319396973,
+      "grad_norm": 66.13494873046875,
+      "grad_inf": 7.084610462188721,
+      "terms": {
+        "inertia": 0.012637283653020859,
+        "stretching": 0.0,
+        "bending": 0.03353993594646454,
+        "gravity": 1.275563359260559,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03889564797282219,
+        "cloth_friction": 0.014054813422262669,
+        "ortho_membrane": 10.585797309875488
+      }
+    },
+    {
+      "iteration": 44,
+      "energy": 11.950303077697754,
+      "grad_norm": 62.77093505859375,
+      "grad_inf": 5.729218482971191,
+      "terms": {
+        "inertia": 0.013019292615354061,
+        "stretching": 0.0,
+        "bending": 0.03353337198495865,
+        "gravity": 1.27557373046875,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03893763944506645,
+        "cloth_friction": 0.014126664958894253,
+        "ortho_membrane": 10.575112342834473
+      }
+    },
+    {
+      "iteration": 45,
+      "energy": 11.940254211425781,
+      "grad_norm": 60.11968231201172,
+      "grad_inf": 4.860983848571777,
+      "terms": {
+        "inertia": 0.013413229957222939,
+        "stretching": 0.0,
+        "bending": 0.03352789580821991,
+        "gravity": 1.2755842208862305,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03905608505010605,
+        "cloth_friction": 0.014127773232758045,
+        "ortho_membrane": 10.564544677734375
+      }
+    },
+    {
+      "iteration": 46,
+      "energy": 11.929948806762695,
+      "grad_norm": 61.028263092041016,
+      "grad_inf": 6.108616828918457,
+      "terms": {
+        "inertia": 0.013840865343809128,
+        "stretching": 0.0,
+        "bending": 0.03352302312850952,
+        "gravity": 1.2755955457687378,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03868807852268219,
+        "cloth_friction": 0.014120619744062424,
+        "ortho_membrane": 10.554181098937988
+      }
+    },
+    {
+      "iteration": 47,
+      "energy": 11.920795440673828,
+      "grad_norm": 69.92084503173828,
+      "grad_inf": 18.940757751464844,
+      "terms": {
+        "inertia": 0.014272874221205711,
+        "stretching": 0.0,
+        "bending": 0.03351518511772156,
+        "gravity": 1.2756073474884033,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03850037604570389,
+        "cloth_friction": 0.014155035838484764,
+        "ortho_membrane": 10.544744491577148
+      }
+    },
+    {
+      "iteration": 48,
+      "energy": 11.909658432006836,
+      "grad_norm": 60.001224517822266,
+      "grad_inf": 6.7754364013671875,
+      "terms": {
+        "inertia": 0.014685742557048798,
+        "stretching": 0.0,
+        "bending": 0.03350652754306793,
+        "gravity": 1.275618076324463,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.038523223251104355,
+        "cloth_friction": 0.014256777241826057,
+        "ortho_membrane": 10.53306770324707
+      }
+    },
+    {
+      "iteration": 49,
+      "energy": 11.899596214294434,
+      "grad_norm": 57.57927703857422,
+      "grad_inf": 6.716202735900879,
+      "terms": {
+        "inertia": 0.015106257051229477,
+        "stretching": 0.0,
+        "bending": 0.033502139151096344,
+        "gravity": 1.2756290435791016,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.0384160578250885,
+        "cloth_friction": 0.01446436531841755,
+        "ortho_membrane": 10.522478103637695
+      }
+    },
+    {
+      "iteration": 50,
+      "energy": 11.890104293823242,
+      "grad_norm": 59.937705993652344,
+      "grad_inf": 5.5792036056518555,
+      "terms": {
+        "inertia": 0.015547355636954308,
+        "stretching": 0.0,
+        "bending": 0.033494483679533005,
+        "gravity": 1.2756404876708984,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03829808905720711,
+        "cloth_friction": 0.014544493518769741,
+        "ortho_membrane": 10.512579917907715
+      }
+    },
+    {
+      "iteration": 51,
+      "energy": 11.880417823791504,
+      "grad_norm": 59.3135986328125,
+      "grad_inf": 5.758617401123047,
+      "terms": {
+        "inertia": 0.01600104197859764,
+        "stretching": 0.0,
+        "bending": 0.03348974883556366,
+        "gravity": 1.2756520509719849,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03834317997097969,
+        "cloth_friction": 0.014686831273138523,
+        "ortho_membrane": 10.50224494934082
+      }
+    },
+    {
+      "iteration": 52,
+      "energy": 11.870837211608887,
+      "grad_norm": 59.51860046386719,
+      "grad_inf": 5.4722394943237305,
+      "terms": {
+        "inertia": 0.016453707590699196,
+        "stretching": 0.0,
+        "bending": 0.03348181024193764,
+        "gravity": 1.2756633758544922,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.038036078214645386,
+        "cloth_friction": 0.014602456241846085,
+        "ortho_membrane": 10.492599487304688
+      }
+    },
+    {
+      "iteration": 53,
+      "energy": 11.861522674560547,
+      "grad_norm": 57.37255859375,
+      "grad_inf": 4.989020824432373,
+      "terms": {
+        "inertia": 0.0168939009308815,
+        "stretching": 0.0,
+        "bending": 0.033475495874881744,
+        "gravity": 1.2756744623184204,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.037718385457992554,
+        "cloth_friction": 0.014637166634202003,
+        "ortho_membrane": 10.483123779296875
+      }
+    },
+    {
+      "iteration": 54,
+      "energy": 11.852230072021484,
+      "grad_norm": 56.382747650146484,
+      "grad_inf": 7.66093635559082,
+      "terms": {
+        "inertia": 0.017353802919387817,
+        "stretching": 0.0,
+        "bending": 0.03346844017505646,
+        "gravity": 1.2756856679916382,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03752764314413071,
+        "cloth_friction": 0.014638456515967846,
+        "ortho_membrane": 10.473556518554688
+      }
+    },
+    {
+      "iteration": 55,
+      "energy": 11.84341812133789,
+      "grad_norm": 59.362789154052734,
+      "grad_inf": 9.512571334838867,
+      "terms": {
+        "inertia": 0.017832212150096893,
+        "stretching": 0.0,
+        "bending": 0.03345802426338196,
+        "gravity": 1.275697112083435,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.037651680409908295,
+        "cloth_friction": 0.015020627528429031,
+        "ortho_membrane": 10.46375846862793
+      }
+    },
+    {
+      "iteration": 56,
+      "energy": 11.833502769470215,
+      "grad_norm": 55.920372009277344,
+      "grad_inf": 3.9665591716766357,
+      "terms": {
+        "inertia": 0.01831521838903427,
+        "stretching": 0.0,
+        "bending": 0.03345317393541336,
+        "gravity": 1.2757084369659424,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03770199418067932,
+        "cloth_friction": 0.015015149489045143,
+        "ortho_membrane": 10.453309059143066
+      }
+    },
+    {
+      "iteration": 57,
+      "energy": 11.824586868286133,
+      "grad_norm": 57.279136657714844,
+      "grad_inf": 5.762730598449707,
+      "terms": {
+        "inertia": 0.018798287957906723,
+        "stretching": 0.0,
+        "bending": 0.03345034271478653,
+        "gravity": 1.2757198810577393,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03758592531085014,
+        "cloth_friction": 0.01492565032094717,
+        "ortho_membrane": 10.444107055664062
+      }
+    },
+    {
+      "iteration": 58,
+      "energy": 11.815605163574219,
+      "grad_norm": 57.23711013793945,
+      "grad_inf": 5.0653767585754395,
+      "terms": {
+        "inertia": 0.019292719662189484,
+        "stretching": 0.0,
+        "bending": 0.03344231843948364,
+        "gravity": 1.2757316827774048,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03755459189414978,
+        "cloth_friction": 0.015206079930067062,
+        "ortho_membrane": 10.434377670288086
+      }
+    },
+    {
+      "iteration": 59,
+      "energy": 11.807487487792969,
+      "grad_norm": 62.640811920166016,
+      "grad_inf": 7.374924182891846,
+      "terms": {
+        "inertia": 0.019802112132310867,
+        "stretching": 0.0,
+        "bending": 0.0334363654255867,
+        "gravity": 1.2757434844970703,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.037335678935050964,
+        "cloth_friction": 0.015079572796821594,
+        "ortho_membrane": 10.426090240478516
+      }
+    },
+    {
+      "iteration": 60,
+      "energy": 11.797649383544922,
+      "grad_norm": 55.363136291503906,
+      "grad_inf": 5.305086612701416,
+      "terms": {
+        "inertia": 0.020270314067602158,
+        "stretching": 0.0,
+        "bending": 0.03343027085065842,
+        "gravity": 1.275754451751709,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.03724144771695137,
+        "cloth_friction": 0.015091588720679283,
+        "ortho_membrane": 10.415861129760742
+      }
+    }
+  ],
+  "gradient_descent": [
+    {
+      "iteration": 0,
+      "energy": 12.838930130004883,
+      "grad_norm": 274.6746520996094,
+      "grad_inf": 34.404075622558594,
+      "alpha": 0.0001,
+      "terms": {
+        "inertia": 1.578504452481866e-05,
+        "stretching": 0.0,
+        "bending": 0.0340145006775856,
+        "gravity": 1.275100588798523,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.06455165147781372,
+        "cloth_friction": 0.022118885070085526,
+        "ortho_membrane": 11.44312858581543
+      }
+    },
+    {
+      "iteration": 1,
+      "energy": 12.810914039611816,
+      "grad_norm": 315.1245422363281,
+      "grad_inf": 28.25749969482422,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 2.1591567929135635e-05,
+        "stretching": 0.0,
+        "bending": 0.033965982496738434,
+        "gravity": 1.2751007080078125,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.06317625939846039,
+        "cloth_friction": 0.02126982808113098,
+        "ortho_membrane": 11.417379379272461
+      }
+    },
+    {
+      "iteration": 2,
+      "energy": 12.68812084197998,
+      "grad_norm": 101.95802307128906,
+      "grad_inf": 8.88918399810791,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 1.8936469132313505e-05,
+        "stretching": 0.0,
+        "bending": 0.033960044384002686,
+        "gravity": 1.275100827217102,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.06272498518228531,
+        "cloth_friction": 0.020667292177677155,
+        "ortho_membrane": 11.295648574829102
+      }
+    },
+    {
+      "iteration": 3,
+      "energy": 12.673355102539062,
+      "grad_norm": 51.79894256591797,
+      "grad_inf": 4.1389546394348145,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 1.9807574062724598e-05,
+        "stretching": 0.0,
+        "bending": 0.03395254909992218,
+        "gravity": 1.2751009464263916,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.06227409467101097,
+        "cloth_friction": 0.020359540358185768,
+        "ortho_membrane": 11.281648635864258
+      }
+    },
+    {
+      "iteration": 4,
+      "energy": 12.666885375976562,
+      "grad_norm": 67.53142547607422,
+      "grad_inf": 6.010807514190674,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 2.0997895262553357e-05,
+        "stretching": 0.0,
+        "bending": 0.033939510583877563,
+        "gravity": 1.2751014232635498,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.06145010143518448,
+        "cloth_friction": 0.019685368984937668,
+        "ortho_membrane": 11.276687622070312
+      }
+    },
+    {
+      "iteration": 5,
+      "energy": 12.660294532775879,
+      "grad_norm": 38.75212478637695,
+      "grad_inf": 2.9606118202209473,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 2.1806710719829425e-05,
+        "stretching": 0.0,
+        "bending": 0.03393452242016792,
+        "gravity": 1.2751014232635498,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.061079636216163635,
+        "cloth_friction": 0.01942787878215313,
+        "ortho_membrane": 11.270729064941406
+      }
+    },
+    {
+      "iteration": 6,
+      "energy": 12.656139373779297,
+      "grad_norm": 52.29452896118164,
+      "grad_inf": 5.264825820922852,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 2.2993601305643097e-05,
+        "stretching": 0.0,
+        "bending": 0.03392587602138519,
+        "gravity": 1.2751017808914185,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.060383155941963196,
+        "cloth_friction": 0.018862683326005936,
+        "ortho_membrane": 11.267843246459961
+      }
+    },
+    {
+      "iteration": 7,
+      "energy": 12.651958465576172,
+      "grad_norm": 32.58333969116211,
+      "grad_inf": 2.626605749130249,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 2.3697357391938567e-05,
+        "stretching": 0.0,
+        "bending": 0.03392242640256882,
+        "gravity": 1.2751017808914185,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.060068316757678986,
+        "cloth_friction": 0.018641961738467216,
+        "ortho_membrane": 11.264200210571289
+      }
+    },
+    {
+      "iteration": 8,
+      "energy": 12.648563385009766,
+      "grad_norm": 43.88010025024414,
+      "grad_inf": 4.758625030517578,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 2.4863635189831257e-05,
+        "stretching": 0.0,
+        "bending": 0.03391626477241516,
+        "gravity": 1.275102138519287,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05945904552936554,
+        "cloth_friction": 0.01815474033355713,
+        "ortho_membrane": 11.261906623840332
+      }
+    },
+    {
+      "iteration": 9,
+      "energy": 12.648263931274414,
+      "grad_norm": 72.53216552734375,
+      "grad_inf": 8.923255920410156,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 2.6283216357114725e-05,
+        "stretching": 0.0,
+        "bending": 0.03391105681657791,
+        "gravity": 1.2751023769378662,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.058912862092256546,
+        "cloth_friction": 0.017772682011127472,
+        "ortho_membrane": 11.26253890991211
+      }
+    },
+    {
+      "iteration": 10,
+      "energy": 12.642386436462402,
+      "grad_norm": 38.7473258972168,
+      "grad_inf": 4.367334842681885,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 2.6718560548033565e-05,
+        "stretching": 0.0,
+        "bending": 0.033908940851688385,
+        "gravity": 1.2751024961471558,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.058639608323574066,
+        "cloth_friction": 0.017531640827655792,
+        "ortho_membrane": 11.257177352905273
+      }
+    },
+    {
+      "iteration": 11,
+      "energy": 12.641605377197266,
+      "grad_norm": 63.52176284790039,
+      "grad_inf": 8.285567283630371,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 2.8102771466365084e-05,
+        "stretching": 0.0,
+        "bending": 0.0339047834277153,
+        "gravity": 1.2751027345657349,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.058152176439762115,
+        "cloth_friction": 0.017189733684062958,
+        "ortho_membrane": 11.257227897644043
+      }
+    },
+    {
+      "iteration": 12,
+      "energy": 12.636966705322266,
+      "grad_norm": 35.42782974243164,
+      "grad_inf": 4.057281017303467,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 2.860315544239711e-05,
+        "stretching": 0.0,
+        "bending": 0.03390303999185562,
+        "gravity": 1.2751028537750244,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05790260434150696,
+        "cloth_friction": 0.01697411760687828,
+        "ortho_membrane": 11.253055572509766
+      }
+    },
+    {
+      "iteration": 13,
+      "energy": 12.635919570922852,
+      "grad_norm": 57.5598030090332,
+      "grad_inf": 7.773301124572754,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 2.999360549438279e-05,
+        "stretching": 0.0,
+        "bending": 0.03389957547187805,
+        "gravity": 1.2751030921936035,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.057462938129901886,
+        "cloth_friction": 0.016667932271957397,
+        "ortho_membrane": 11.252756118774414
+      }
+    },
+    {
+      "iteration": 14,
+      "energy": 12.632009506225586,
+      "grad_norm": 33.203330993652344,
+      "grad_inf": 3.8056955337524414,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 3.0546929338015616e-05,
+        "stretching": 0.0,
+        "bending": 0.033898115158081055,
+        "gravity": 1.2751033306121826,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.057231951504945755,
+        "cloth_friction": 0.016472795978188515,
+        "ortho_membrane": 11.249272346496582
+      }
+    },
+    {
+      "iteration": 15,
+      "energy": 12.630819320678711,
+      "grad_norm": 53.52200698852539,
+      "grad_inf": 7.355128765106201,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 3.196674515493214e-05,
+        "stretching": 0.0,
+        "bending": 0.033895134925842285,
+        "gravity": 1.2751035690307617,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.056832168251276016,
+        "cloth_friction": 0.016194112598896027,
+        "ortho_membrane": 11.248762130737305
+      }
+    },
+    {
+      "iteration": 16,
+      "energy": 12.627366065979004,
+      "grad_norm": 31.684295654296875,
+      "grad_inf": 3.597738265991211,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 3.2568372262176126e-05,
+        "stretching": 0.0,
+        "bending": 0.03389385715126991,
+        "gravity": 1.2751038074493408,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05661705881357193,
+        "cloth_friction": 0.016015691682696342,
+        "ortho_membrane": 11.245702743530273
+      }
+    },
+    {
+      "iteration": 17,
+      "energy": 12.626100540161133,
+      "grad_norm": 50.76060485839844,
+      "grad_inf": 7.004754066467285,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 3.403281152714044e-05,
+        "stretching": 0.0,
+        "bending": 0.033891208469867706,
+        "gravity": 1.27510404586792,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05625103414058685,
+        "cloth_friction": 0.015759997069835663,
+        "ortho_membrane": 11.245059967041016
+      }
+    },
+    {
+      "iteration": 18,
+      "energy": 12.622944831848145,
+      "grad_norm": 30.627120971679688,
+      "grad_inf": 3.4226794242858887,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 3.4678720112424344e-05,
+        "stretching": 0.0,
+        "bending": 0.03389005735516548,
+        "gravity": 1.27510404586792,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05604974180459976,
+        "cloth_friction": 0.015595095232129097,
+        "ortho_membrane": 11.242271423339844
+      }
+    },
+    {
+      "iteration": 19,
+      "energy": 12.621648788452148,
+      "grad_norm": 48.87390899658203,
+      "grad_inf": 6.701616287231445,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 3.619734343374148e-05,
+        "stretching": 0.0,
+        "bending": 0.03388766199350357,
+        "gravity": 1.2751044034957886,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.055711325258016586,
+        "cloth_friction": 0.015359221957623959,
+        "ortho_membrane": 11.24155044555664
+      }
+    },
+    {
+      "iteration": 20,
+      "energy": 12.618696212768555,
+      "grad_norm": 29.8917293548584,
+      "grad_inf": 3.398576259613037,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 3.688631113618612e-05,
+        "stretching": 0.0,
+        "bending": 0.03388661891222,
+        "gravity": 1.2751045227050781,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05552186071872711,
+        "cloth_friction": 0.015206137672066689,
+        "ortho_membrane": 11.238940238952637
+      }
+    },
+    {
+      "iteration": 21,
+      "energy": 12.617398262023926,
+      "grad_norm": 47.624855041503906,
+      "grad_inf": 6.696013927459717,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 3.846617983072065e-05,
+        "stretching": 0.0,
+        "bending": 0.033884406089782715,
+        "gravity": 1.2751047611236572,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05520765855908394,
+        "cloth_friction": 0.01498698815703392,
+        "ortho_membrane": 11.238176345825195
+      }
+    },
+    {
+      "iteration": 22,
+      "energy": 12.614582061767578,
+      "grad_norm": 29.391727447509766,
+      "grad_inf": 3.526094913482666,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 3.9196609577629715e-05,
+        "stretching": 0.0,
+        "bending": 0.033883437514305115,
+        "gravity": 1.2751049995422363,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05502879619598389,
+        "cloth_friction": 0.0148441968485713,
+        "ortho_membrane": 11.235681533813477
+      }
+    },
+    {
+      "iteration": 23,
+      "energy": 12.613306045532227,
+      "grad_norm": 46.85044479370117,
+      "grad_inf": 6.9065399169921875,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 4.084160173078999e-05,
+        "stretching": 0.0,
+        "bending": 0.03388136625289917,
+        "gravity": 1.2751052379608154,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.054736968129873276,
+        "cloth_friction": 0.014641106128692627,
+        "ortho_membrane": 11.23490047454834
+      }
+    },
+    {
+      "iteration": 24,
+      "energy": 12.610583305358887,
+      "grad_norm": 29.069175720214844,
+      "grad_inf": 3.6626040935516357,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 4.161193282925524e-05,
+        "stretching": 0.0,
+        "bending": 0.033880457282066345,
+        "gravity": 1.275105357170105,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05456771329045296,
+        "cloth_friction": 0.014507425017654896,
+        "ortho_membrane": 11.232481002807617
+      }
+    },
+    {
+      "iteration": 25,
+      "energy": 12.609346389770508,
+      "grad_norm": 46.45108413696289,
+      "grad_inf": 7.151988983154297,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 4.3325620936229825e-05,
+        "stretching": 0.0,
+        "bending": 0.03387850150465965,
+        "gravity": 1.275105595588684,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.054294656962156296,
+        "cloth_friction": 0.014320068061351776,
+        "ortho_membrane": 11.231704711914062
+      }
+    },
+    {
+      "iteration": 26,
+      "energy": 12.606680870056152,
+      "grad_norm": 28.889915466308594,
+      "grad_inf": 3.8125674724578857,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 4.4135817006463185e-05,
+        "stretching": 0.0,
+        "bending": 0.03387763351202011,
+        "gravity": 1.2751057147979736,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05413314327597618,
+        "cloth_friction": 0.014194921590387821,
+        "ortho_membrane": 11.229325294494629
+      }
+    },
+    {
+      "iteration": 27,
+      "energy": 12.605496406555176,
+      "grad_norm": 46.34577941894531,
+      "grad_inf": 7.483238220214844,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 4.591857214109041e-05,
+        "stretching": 0.0,
+        "bending": 0.033875785768032074,
+        "gravity": 1.2751059532165527,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.053877897560596466,
+        "cloth_friction": 0.014021923765540123,
+        "ortho_membrane": 11.228569030761719
+      }
+    },
+    {
+      "iteration": 28,
+      "energy": 12.602864265441895,
+      "grad_norm": 28.82845687866211,
+      "grad_inf": 3.9674789905548096,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 4.6768451284151524e-05,
+        "stretching": 0.0,
+        "bending": 0.03387494757771492,
+        "gravity": 1.2751061916351318,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05372463911771774,
+        "cloth_friction": 0.013904278166592121,
+        "ortho_membrane": 11.226207733154297
+      }
+    },
+    {
+      "iteration": 29,
+      "energy": 12.6017427444458,
+      "grad_norm": 46.49008560180664,
+      "grad_inf": 7.837582588195801,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 4.862208152189851e-05,
+        "stretching": 0.0,
+        "bending": 0.03387315571308136,
+        "gravity": 1.275106430053711,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05348397418856621,
+        "cloth_friction": 0.01374411303550005,
+        "ortho_membrane": 11.225486755371094
+      }
+    },
+    {
+      "iteration": 30,
+      "energy": 12.59912395477295,
+      "grad_norm": 28.8685245513916,
+      "grad_inf": 4.128666400909424,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 4.950993024976924e-05,
+        "stretching": 0.0,
+        "bending": 0.03387235850095749,
+        "gravity": 1.27510666847229,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.053337790071964264,
+        "cloth_friction": 0.013634318485856056,
+        "ortho_membrane": 11.223123550415039
+      }
+    },
+    {
+      "iteration": 31,
+      "energy": 12.598074913024902,
+      "grad_norm": 46.845767974853516,
+      "grad_inf": 8.206905364990234,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 5.143468297319487e-05,
+        "stretching": 0.0,
+        "bending": 0.0338706374168396,
+        "gravity": 1.2751069068908691,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.053111568093299866,
+        "cloth_friction": 0.01348571851849556,
+        "ortho_membrane": 11.222448348999023
+      }
+    },
+    {
+      "iteration": 32,
+      "energy": 12.59544849395752,
+      "grad_norm": 28.987628936767578,
+      "grad_inf": 4.299595832824707,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 5.236109427642077e-05,
+        "stretching": 0.0,
+        "bending": 0.03386986255645752,
+        "gravity": 1.2751069068908691,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05297118425369263,
+        "cloth_friction": 0.013382070697844028,
+        "ortho_membrane": 11.22006607055664
+      }
+    },
+    {
+      "iteration": 33,
+      "energy": 12.594482421875,
+      "grad_norm": 47.37467575073242,
+      "grad_inf": 8.592560768127441,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 5.4358355555450544e-05,
+        "stretching": 0.0,
+        "bending": 0.03386818617582321,
+        "gravity": 1.2751071453094482,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.052758075296878815,
+        "cloth_friction": 0.01324427966028452,
+        "ortho_membrane": 11.219449996948242
+      }
+    },
+    {
+      "iteration": 34,
+      "energy": 12.591835975646973,
+      "grad_norm": 29.188045501708984,
+      "grad_inf": 4.486631393432617,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 5.5322248954325914e-05,
+        "stretching": 0.0,
+        "bending": 0.03386743739247322,
+        "gravity": 1.2751073837280273,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05262323468923569,
+        "cloth_friction": 0.01314600370824337,
+        "ortho_membrane": 11.217036247253418
+      }
+    },
+    {
+      "iteration": 35,
+      "energy": 12.590958595275879,
+      "grad_norm": 48.07752990722656,
+      "grad_inf": 8.991602897644043,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 5.7393139286432415e-05,
+        "stretching": 0.0,
+        "bending": 0.0338657908141613,
+        "gravity": 1.2751076221466064,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05242132395505905,
+        "cloth_friction": 0.013017678633332253,
+        "ortho_membrane": 11.2164888381958
+      }
+    },
+    {
+      "iteration": 36,
+      "energy": 12.588274955749512,
+      "grad_norm": 29.4600887298584,
+      "grad_inf": 4.703549861907959,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 5.8395322412252426e-05,
+        "stretching": 0.0,
+        "bending": 0.03386503830552101,
+        "gravity": 1.275107741355896,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.052292387932538986,
+        "cloth_friction": 0.012924912385642529,
+        "ortho_membrane": 11.21402645111084
+      }
+    },
+    {
+      "iteration": 37,
+      "energy": 12.587499618530273,
+      "grad_norm": 48.936134338378906,
+      "grad_inf": 9.40461254119873,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 6.053959077689797e-05,
+        "stretching": 0.0,
+        "bending": 0.03386339545249939,
+        "gravity": 1.275107979774475,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.052100978791713715,
+        "cloth_friction": 0.012805111706256866,
+        "ortho_membrane": 11.21356201171875
+      }
+    },
+    {
+      "iteration": 38,
+      "energy": 12.584768295288086,
+      "grad_norm": 29.809608459472656,
+      "grad_inf": 4.929379940032959,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 6.157848838483915e-05,
+        "stretching": 0.0,
+        "bending": 0.03386266529560089,
+        "gravity": 1.2751082181930542,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05197689309716225,
+        "cloth_friction": 0.012717342004179955,
+        "ortho_membrane": 11.211041450500488
+      }
+    },
+    {
+      "iteration": 39,
+      "energy": 12.584104537963867,
+      "grad_norm": 49.96639633178711,
+      "grad_inf": 9.844619750976562,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 6.379540718626231e-05,
+        "stretching": 0.0,
+        "bending": 0.033861059695482254,
+        "gravity": 1.2751084566116333,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05179453641176224,
+        "cloth_friction": 0.012605844996869564,
+        "ortho_membrane": 11.210671424865723
+      }
+    },
+    {
+      "iteration": 40,
+      "energy": 12.581310272216797,
+      "grad_norm": 30.230188369750977,
+      "grad_inf": 5.164342880249023,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 6.487000791821629e-05,
+        "stretching": 0.0,
+        "bending": 0.03386034443974495,
+        "gravity": 1.2751085758209229,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05167541280388832,
+        "cloth_friction": 0.012522568926215172,
+        "ortho_membrane": 11.208078384399414
+      }
+    },
+    {
+      "iteration": 41,
+      "energy": 12.580770492553711,
+      "grad_norm": 51.14282989501953,
+      "grad_inf": 10.297598838806152,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 6.715975905535743e-05,
+        "stretching": 0.0,
+        "bending": 0.0338587611913681,
+        "gravity": 1.275108814239502,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05150236934423447,
+        "cloth_friction": 0.012420011684298515,
+        "ortho_membrane": 11.207813262939453
+      }
+    },
+    {
+      "iteration": 42,
+      "energy": 12.577899932861328,
+      "grad_norm": 30.71871566772461,
+      "grad_inf": 5.417720794677734,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 6.826992466812953e-05,
+        "stretching": 0.0,
+        "bending": 0.033858053386211395,
+        "gravity": 1.2751089334487915,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05138714611530304,
+        "cloth_friction": 0.012341957539319992,
+        "ortho_membrane": 11.205135345458984
+      }
+    },
+    {
+      "iteration": 43,
+      "energy": 12.577497482299805,
+      "grad_norm": 52.471256256103516,
+      "grad_inf": 10.804287910461426,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 7.063250814098865e-05,
+        "stretching": 0.0,
+        "bending": 0.03385651111602783,
+        "gravity": 1.2751092910766602,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05122160166501999,
+        "cloth_friction": 0.012248123064637184,
+        "ortho_membrane": 11.204991340637207
+      }
+    },
+    {
+      "iteration": 44,
+      "energy": 12.574533462524414,
+      "grad_norm": 31.289194107055664,
+      "grad_inf": 5.680239200592041,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 7.177842780947685e-05,
+        "stretching": 0.0,
+        "bending": 0.03385580703616142,
+        "gravity": 1.2751094102859497,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05111130326986313,
+        "cloth_friction": 0.01217516977339983,
+        "ortho_membrane": 11.20220947265625
+      }
+    },
+    {
+      "iteration": 45,
+      "energy": 12.574286460876465,
+      "grad_norm": 53.973297119140625,
+      "grad_inf": 11.369853973388672,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 7.421188638545573e-05,
+        "stretching": 0.0,
+        "bending": 0.03385426849126816,
+        "gravity": 1.2751096487045288,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.050953879952430725,
+        "cloth_friction": 0.012090902775526047,
+        "ortho_membrane": 11.202203750610352
+      }
+    },
+    {
+      "iteration": 46,
+      "energy": 12.571213722229004,
+      "grad_norm": 31.93882942199707,
+      "grad_inf": 5.956334114074707,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 7.539136277046055e-05,
+        "stretching": 0.0,
+        "bending": 0.03385356813669205,
+        "gravity": 1.2751097679138184,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.050847187638282776,
+        "cloth_friction": 0.012022139504551888,
+        "ortho_membrane": 11.199305534362793
+      }
+    },
+    {
+      "iteration": 47,
+      "energy": 12.571133613586426,
+      "grad_norm": 55.63824462890625,
+      "grad_inf": 11.955074310302734,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 7.789643132127821e-05,
+        "stretching": 0.0,
+        "bending": 0.033852044492959976,
+        "gravity": 1.2751100063323975,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.050696004182100296,
+        "cloth_friction": 0.011944274418056011,
+        "ortho_membrane": 11.199453353881836
+      }
+    },
+    {
+      "iteration": 48,
+      "energy": 12.56793212890625,
+      "grad_norm": 32.67045974731445,
+      "grad_inf": 6.24494743347168,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 7.911048305686563e-05,
+        "stretching": 0.0,
+        "bending": 0.03385136276483536,
+        "gravity": 1.275110125541687,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05059244483709335,
+        "cloth_friction": 0.011879125609993935,
+        "ortho_membrane": 11.196419715881348
+      }
+    },
+    {
+      "iteration": 49,
+      "energy": 12.566279411315918,
+      "grad_norm": 23.120214462280273,
+      "grad_inf": 3.22548508644104,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 8.037548104766756e-05,
+        "stretching": 0.0,
+        "bending": 0.03385061398148537,
+        "gravity": 1.2751102447509766,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05052025988698006,
+        "cloth_friction": 0.011842809617519379,
+        "ortho_membrane": 11.19487476348877
+      }
+    },
+    {
+      "iteration": 50,
+      "energy": 12.564690589904785,
+      "grad_norm": 33.48770523071289,
+      "grad_inf": 6.547676086425781,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 8.293402788694948e-05,
+        "stretching": 0.0,
+        "bending": 0.03384917974472046,
+        "gravity": 1.2751104831695557,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05034857243299484,
+        "cloth_friction": 0.011745495721697807,
+        "ortho_membrane": 11.193553924560547
+      }
+    },
+    {
+      "iteration": 51,
+      "energy": 12.563006401062012,
+      "grad_norm": 23.39458656311035,
+      "grad_inf": 3.3922927379608154,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 8.423460531048477e-05,
+        "stretching": 0.0,
+        "bending": 0.03384842723608017,
+        "gravity": 1.2751107215881348,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.050279125571250916,
+        "cloth_friction": 0.0117113022133708,
+        "ortho_membrane": 11.191972732543945
+      }
+    },
+    {
+      "iteration": 52,
+      "energy": 12.56148910522461,
+      "grad_norm": 34.40334701538086,
+      "grad_inf": 6.8772077560424805,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 8.686257933732122e-05,
+        "stretching": 0.0,
+        "bending": 0.03384701907634735,
+        "gravity": 1.2751109600067139,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.050113312900066376,
+        "cloth_friction": 0.011619350872933865,
+        "ortho_membrane": 11.190711975097656
+      }
+    },
+    {
+      "iteration": 53,
+      "energy": 12.559765815734863,
+      "grad_norm": 23.709156036376953,
+      "grad_inf": 3.566903591156006,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 8.819780487101525e-05,
+        "stretching": 0.0,
+        "bending": 0.033846281468868256,
+        "gravity": 1.275111198425293,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.05004706606268883,
+        "cloth_friction": 0.011587761342525482,
+        "ortho_membrane": 11.189085006713867
+      }
+    },
+    {
+      "iteration": 54,
+      "energy": 12.558320999145508,
+      "grad_norm": 35.41062927246094,
+      "grad_inf": 7.208105087280273,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 9.089743252843618e-05,
+        "stretching": 0.0,
+        "bending": 0.03384486585855484,
+        "gravity": 1.275111436843872,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04988629370927811,
+        "cloth_friction": 0.011499855667352676,
+        "ortho_membrane": 11.187888145446777
+      }
+    },
+    {
+      "iteration": 55,
+      "energy": 12.55655288696289,
+      "grad_norm": 24.06759262084961,
+      "grad_inf": 3.746549367904663,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 9.226755355484784e-05,
+        "stretching": 0.0,
+        "bending": 0.03384414315223694,
+        "gravity": 1.275111436843872,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04982304200530052,
+        "cloth_friction": 0.011469682678580284,
+        "ortho_membrane": 11.186212539672852
+      }
+    },
+    {
+      "iteration": 56,
+      "energy": 12.555191040039062,
+      "grad_norm": 36.515621185302734,
+      "grad_inf": 7.564047813415527,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 9.503791807219386e-05,
+        "stretching": 0.0,
+        "bending": 0.03384273126721382,
+        "gravity": 1.2751117944717407,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.049668677151203156,
+        "cloth_friction": 0.011385845020413399,
+        "ortho_membrane": 11.185087203979492
+      }
+    },
+    {
+      "iteration": 57,
+      "energy": 12.553367614746094,
+      "grad_norm": 24.48037338256836,
+      "grad_inf": 3.9400486946105957,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 9.644220699556172e-05,
+        "stretching": 0.0,
+        "bending": 0.03384201601147652,
+        "gravity": 1.2751119136810303,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04960717260837555,
+        "cloth_friction": 0.011357899755239487,
+        "ortho_membrane": 11.18335247039795
+      }
+    },
+    {
+      "iteration": 58,
+      "energy": 12.552095413208008,
+      "grad_norm": 37.741355895996094,
+      "grad_inf": 7.938747882843018,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 9.928298823069781e-05,
+        "stretching": 0.0,
+        "bending": 0.033840589225292206,
+        "gravity": 1.2751121520996094,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.049457404762506485,
+        "cloth_friction": 0.011277515441179276,
+        "ortho_membrane": 11.182308197021484
+      }
+    },
+    {
+      "iteration": 59,
+      "energy": 12.550212860107422,
+      "grad_norm": 24.944259643554688,
+      "grad_inf": 4.142226219177246,
+      "alpha": 3.125e-06,
+      "terms": {
+        "inertia": 0.0001007218161248602,
+        "stretching": 0.0,
+        "bending": 0.03383989259600639,
+        "gravity": 1.2751123905181885,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04939887300133705,
+        "cloth_friction": 0.011251108720898628,
+        "ortho_membrane": 11.180509567260742
+      }
+    },
+    {
+      "iteration": 60,
+      "energy": 12.54903793334961,
+      "grad_norm": 39.083011627197266,
+      "grad_inf": 8.364953994750977,
+      "alpha": 6.25e-06,
+      "terms": {
+        "inertia": 0.00010363235196564347,
+        "stretching": 0.0,
+        "bending": 0.03383846580982208,
+        "gravity": 1.2751126289367676,
+        "body_contact": 0.0,
+        "body_friction": 0.0,
+        "cloth_contact": 0.04925425723195076,
+        "cloth_friction": 0.01117452047765255,
+        "ortho_membrane": 11.179553985595703
+      },
+      "backtracks_total": 64
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+/home/sunkencity999/builds/nedo/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+Warp 1.18.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (31 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/sunkencity999/.cache/warp/1.18.0
+Module nedo.solver.solver 4ea1463 load on device 'cuda:0' took 0.45 ms  (cached)
+Module vertex_gradient_4f06422d 4f06422 load on device 'cuda:0' took 0.36 ms  (cached)
+Module elasticity_gradient_73d82ae5 73d82ae load on device 'cuda:0' took 0.38 ms  (cached)
+Module _ortho_gradient_611ebf61 611ebf6 load on device 'cuda:0' took 0.27 ms  (cached)
+Module build_primitive_spheres_dd18de66 dd18de6 load on device 'cuda:0' took 0.27 ms  (cached)
+Module cloth_vt_gradient_2ff57189 2ff5718 load on device 'cuda:0' took 0.33 ms  (cached)
+Module cloth_ee_gradient_a251027f a251027 load on device 'cuda:0' took 0.31 ms  (cached)
+Module nedo.energy.kernels 9fe8798 load on device 'cuda:0' took 0.74 ms  (cached)
+Module _ortho_energy_60fd4955 60fd495 load on device 'cuda:0' took 0.38 ms  (cached)
+{
+  "learned": {
+    "E0": 1.3862241506576538,
+    "E_end": 1.3824914693832397,
+    "g0": 3.7710683345794678,
+    "g_end": 0.2512558698654175
+  },
+  "gd": {
+    "E0": 1.3862241506576538,
+    "E_end": 1.3833723068237305,
+    "g0": 3.7710683345794678,
+    "g_end": 0.42737051844596863
+  }
+}
