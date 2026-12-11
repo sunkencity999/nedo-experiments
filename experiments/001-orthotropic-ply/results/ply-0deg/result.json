@@ -1,0 +1,14 @@
+{
+  "case": "ply-0deg",
+  "weights": "/home/sunkencity999/builds/nedo/checkpoints/2026-12-05.pt",
+  "steps": 1500,
+  "total_steps": 1500,
+  "status": "complete",
+  "failure": null,
+  "seconds": 1.394,
+  "n_vertices": 4225,
+  "n_faces": 8192,
+  "iterations_per_step": 5,
+  "ms_per_iteration": 0.1859,
+  "steps_per_second": 1075.8
+}

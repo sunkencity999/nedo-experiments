@@ -1,0 +1,47 @@
+{
+  "iso-control": {
+    "center_sag": 0.255578875541687,
+    "x_edge_midpoint_sag": 0.19273757934570312,
+    "z_edge_midpoint_sag": 0.19275152683258057,
+    "edge_sag_ratio_x_over_z": 0.9999276399612427,
+    "diag_ij_quarter_sag": 0.1905168890953064,
+    "diag_cross_quarter_sag": 0.1891917586326599,
+    "diag_sag_ratio": 1.0070041418075562
+  },
+  "stock-control": {
+    "center_sag": 0.324076771736145,
+    "x_edge_midpoint_sag": 0.2509390115737915,
+    "z_edge_midpoint_sag": 0.2509327530860901,
+    "edge_sag_ratio_x_over_z": 1.0000249147415161,
+    "diag_ij_quarter_sag": 0.24226337671279907,
+    "diag_cross_quarter_sag": 0.2454116940498352,
+    "diag_sag_ratio": 0.9871712923049927
+  },
+  "ply-0deg": {
+    "center_sag": 0.2274680733680725,
+    "x_edge_midpoint_sag": 0.12180131673812866,
+    "z_edge_midpoint_sag": 0.19144940376281738,
+    "edge_sag_ratio_x_over_z": 0.636206328868866,
+    "diag_ij_quarter_sag": 0.16969150304794312,
+    "diag_cross_quarter_sag": 0.16896194219589233,
+    "diag_sag_ratio": 1.0043178796768188
+  },
+  "ply-45deg": {
+    "center_sag": 0.18015533685684204,
+    "x_edge_midpoint_sag": 0.16669052839279175,
+    "z_edge_midpoint_sag": 0.16667324304580688,
+    "edge_sag_ratio_x_over_z": 1.0001037120819092,
+    "diag_ij_quarter_sag": 0.16860687732696533,
+    "diag_cross_quarter_sag": 0.1251203417778015,
+    "diag_sag_ratio": 1.3475576639175415
+  },
+  "ply-0deg-20to1": {
+    "center_sag": 0.21706295013427734,
+    "x_edge_midpoint_sag": 0.0793641209602356,
+    "z_edge_midpoint_sag": 0.18674474954605103,
+    "edge_sag_ratio_x_over_z": 0.42498716711997986,
+    "diag_ij_quarter_sag": 0.1612442135810852,
+    "diag_cross_quarter_sag": 0.16092699766159058,
+    "diag_sag_ratio": 1.0019711256027222
+  }
+}

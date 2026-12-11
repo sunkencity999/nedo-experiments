@@ -1,0 +1,13 @@
+name: ply-0deg-20to1
+sheet: {n: 65, side: 1.0, height: 0.8}
+stock_material: {density: 0.2, tri_ke: 0.0, tri_ka: 0.0, edge_ke: 0.0005, friction: 0.6}
+physics: {dt: 0.0033333333333333335, gravity: 9.81, damping_rate: 2.0, body_contact_stiffness: 0.0, cloth_contact_stiffness: 1000.0}
+solver: {iterations: 5, cuda_graph: true}
+duration: 5.0
+save_stride: 10
+check_stride: 30
+render:
+  center: [0.0, 0.55, 0.0]
+  direction: [1.1, 0.9, 1.1]
+  parallel_scale: 0.6
+ortho: {e1: 800.0, e2: 40.0, nu12: 0.3, g12: 20.0, theta_ply_deg: 0.0}
