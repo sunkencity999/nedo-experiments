@@ -1,0 +1,96 @@
+{
+  "config": "hold-compare",
+  "settle_s": 5.0,
+  "hold_s": 5.0,
+  "iters_per_step": 50,
+  "dt": 0.0033333333333333335,
+  "n_vertices": 8450,
+  "n_bonds": 4225,
+  "branches": {
+    "settle": {
+      "branch": "settle",
+      "steps": 1500,
+      "iters_per_step": 50,
+      "seconds": 19.18,
+      "ms_per_step": 12.7865,
+      "ms_per_iteration": 0.2557
+    },
+    "learned-hold": {
+      "branch": "learned-hold",
+      "steps": 1500,
+      "iters_per_step": 50,
+      "seconds": 18.739,
+      "ms_per_step": 12.4925,
+      "ms_per_iteration": 0.2498
+    },
+    "gd-hold": {
+      "branch": "gd-hold",
+      "steps": 1500,
+      "iters_per_step": 50,
+      "seconds": 63.951,
+      "ms_per_step": 42.6342,
+      "ms_per_iteration": 0.8527
+    },
+    "gd-hold-wc": {
+      "branch": "gd-hold-wc",
+      "steps": 1500,
+      "iters_per_step": 15,
+      "seconds": 19.692,
+      "ms_per_step": 13.1279,
+      "ms_per_iteration": 0.8752
+    },
+    "gd-full": {
+      "branch": "gd-full",
+      "steps": 3000,
+      "iters_per_step": 50,
+      "seconds": 127.088,
+      "ms_per_step": 42.3626,
+      "ms_per_iteration": 0.8473
+    }
+  },
+  "settled_gap_max_mm": 4.207400139421225,
+  "settled_gap_mean_mm": 0.04407458254718222,
+  "wallclock_fair_gd_iters": 15,
+  "growth_fits": {
+    "learned-hold": {
+      "growth_mm_per_s": 2.199409001438719,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 6.406801752746105,
+      "gap_end_mm": 15.20443707704544,
+      "gap_max_mm": 15.20443707704544
+    },
+    "gd-hold": {
+      "growth_mm_per_s": -0.0009662915114069917,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 0.30796759529039264,
+      "gap_end_mm": 0.2108644985128194,
+      "gap_max_mm": 0.31918007880449295
+    },
+    "gd-hold-wc": {
+      "growth_mm_per_s": 0.002585226381505821,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 0.3079826128669083,
+      "gap_end_mm": 0.7722372538410127,
+      "gap_max_mm": 0.8021864341571927
+    },
+    "gd-full": {
+      "growth_mm_per_s": 0.00144105433719232,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 0.19238548702560365,
+      "gap_end_mm": 0.3159527259413153,
+      "gap_max_mm": 0.3235207113903016
+    }
+  }
+}

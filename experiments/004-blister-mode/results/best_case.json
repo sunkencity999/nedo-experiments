@@ -1,0 +1,8 @@
+{
+  "best": "bend-0.5",
+  "candidates_ok": [
+    "bend-0.16",
+    "bend-0.5"
+  ],
+  "worst": "bend-0.0005"
+}

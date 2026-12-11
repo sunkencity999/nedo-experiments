@@ -1,0 +1,15 @@
+{
+  "case": "bend-0.016",
+  "weights": "/home/sunkencity999/builds/nedo/checkpoints/2026-12-05.pt",
+  "steps": 3000,
+  "total_steps": 3000,
+  "status": "complete",
+  "failure": null,
+  "seconds": 7.701,
+  "n_vertices": 8450,
+  "n_faces": 16384,
+  "n_stitches": 4225,
+  "iterations_per_step": 50,
+  "ms_per_iteration": 0.0513,
+  "steps_per_second": 389.6
+}

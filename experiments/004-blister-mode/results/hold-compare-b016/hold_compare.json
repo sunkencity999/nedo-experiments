@@ -1,0 +1,78 @@
+{
+  "config": "hold-compare-b016",
+  "settle_s": 5.0,
+  "hold_s": 5.0,
+  "iters_per_step": 50,
+  "dt": 0.0033333333333333335,
+  "n_vertices": 8450,
+  "n_bonds": 4225,
+  "branches": {
+    "settle": {
+      "branch": "settle",
+      "steps": 1500,
+      "iters_per_step": 50,
+      "seconds": 19.536,
+      "ms_per_step": 13.0242,
+      "ms_per_iteration": 0.2605
+    },
+    "learned-hold": {
+      "branch": "learned-hold",
+      "steps": 1500,
+      "iters_per_step": 50,
+      "seconds": 19.209,
+      "ms_per_step": 12.8063,
+      "ms_per_iteration": 0.2561
+    },
+    "gd-hold": {
+      "branch": "gd-hold",
+      "steps": 1500,
+      "iters_per_step": 50,
+      "seconds": 64.163,
+      "ms_per_step": 42.7756,
+      "ms_per_iteration": 0.8555
+    },
+    "gd-hold-wc": {
+      "branch": "gd-hold-wc",
+      "steps": 1500,
+      "iters_per_step": 15,
+      "seconds": 19.794,
+      "ms_per_step": 13.1961,
+      "ms_per_iteration": 0.8797
+    }
+  },
+  "settled_gap_max_mm": 1.062732539139688,
+  "settled_gap_mean_mm": 0.07489934796467423,
+  "wallclock_fair_gd_iters": 15,
+  "growth_fits": {
+    "learned-hold": {
+      "growth_mm_per_s": -0.1209506992464041,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 1.062732539139688,
+      "gap_end_mm": 1.4109694166108966,
+      "gap_max_mm": 1.4109694166108966
+    },
+    "gd-hold": {
+      "growth_mm_per_s": -0.002778515643367169,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 0.26906811399385333,
+      "gap_end_mm": 0.19029971736017615,
+      "gap_max_mm": 0.26906811399385333
+    },
+    "gd-hold-wc": {
+      "growth_mm_per_s": 0.0018576968389072942,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 0.3365090524312109,
+      "gap_end_mm": 0.575140758883208,
+      "gap_max_mm": 0.7447723182849586
+    }
+  }
+}
