@@ -1,0 +1,417 @@
+Warp 1.18.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (31 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/sunkencity999/.cache/warp/1.18.0
+=== settle: learned, 1500 steps ===
+/home/sunkencity999/builds/nedo/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+Module nedo.solver.solver 4ea1463 load on device 'cuda:0' took 0.33 ms  (cached)
+Module vertex_gradient_4f06422d 4f06422 load on device 'cuda:0' took 0.31 ms  (cached)
+Module elasticity_gradient_73d82ae5 73d82ae load on device 'cuda:0' took 0.32 ms  (cached)
+Module _ortho_gradient_611ebf61 611ebf6 load on device 'cuda:0' took 0.26 ms  (cached)
+Module nedo.energy.stitch 61b9e3a load on device 'cuda:0' took 0.28 ms  (cached)
+Module nedo.energy.kernels 9fe8798 load on device 'cuda:0' took 0.65 ms  (cached)
+Module _ortho_energy_60fd4955 60fd495 load on device 'cuda:0' took 0.37 ms  (cached)
+[settle] {"time": 0.1, "ply_separation_max": 3.482065585558303e-05, "max_velocity": 0.8802651762962341}
+[settle] {"time": 0.2, "ply_separation_max": 0.00017828532145358622, "max_velocity": 1.4585435390472412}
+[settle] {"time": 0.30000000000000004, "ply_separation_max": 0.0003984469221904874, "max_velocity": 1.6712003946304321}
+[settle] {"time": 0.4, "ply_separation_max": 0.0003157363971695304, "max_velocity": 1.2923046350479126}
+[settle] {"time": 0.5, "ply_separation_max": 0.00014071952318772674, "max_velocity": 1.0129033327102661}
+[settle] {"time": 0.6000000000000001, "ply_separation_max": 0.00010245978046441451, "max_velocity": 0.3548367917537689}
+[settle] {"time": 0.7000000000000001, "ply_separation_max": 0.00012967736984137446, "max_velocity": 0.7950401306152344}
+[settle] {"time": 0.8, "ply_separation_max": 0.0002282373607158661, "max_velocity": 0.6801256537437439}
+[settle] {"time": 0.9, "ply_separation_max": 0.00027041410794481635, "max_velocity": 0.27721402049064636}
+[settle] {"time": 1.0, "ply_separation_max": 0.00020338523609098047, "max_velocity": 0.43250951170921326}
+[settle] {"time": 1.1, "ply_separation_max": 0.00014068391465116292, "max_velocity": 0.2617788314819336}
+[settle] {"time": 1.2000000000000002, "ply_separation_max": 0.0001408416428603232, "max_velocity": 0.2909509539604187}
+[settle] {"time": 1.3, "ply_separation_max": 0.00018408920732326806, "max_velocity": 0.33423471450805664}
+[settle] {"time": 1.4000000000000001, "ply_separation_max": 0.00021512458624783903, "max_velocity": 0.1791524738073349}
+[settle] {"time": 1.5, "ply_separation_max": 0.00020018468785565346, "max_velocity": 0.20794537663459778}
+[settle] {"time": 1.6, "ply_separation_max": 0.00016684574075043201, "max_velocity": 0.1920020580291748}
+[settle] {"time": 1.7000000000000002, "ply_separation_max": 0.00015330413589254022, "max_velocity": 0.12004809826612473}
+[settle] {"time": 1.8, "ply_separation_max": 0.00016720387793611735, "max_velocity": 0.14847642183303833}
+[settle] {"time": 1.9000000000000001, "ply_separation_max": 0.00018766884750220925, "max_velocity": 0.17473658919334412}
+[settle] {"time": 2.0, "ply_separation_max": 0.00018984546477440745, "max_velocity": 0.08109482377767563}
+[settle] {"time": 2.1, "ply_separation_max": 0.00017651994130574167, "max_velocity": 0.11308521032333374}
+[settle] {"time": 2.2, "ply_separation_max": 0.0001642165589146316, "max_velocity": 0.06455171853303909}
+[settle] {"time": 2.3000000000000003, "ply_separation_max": 0.00016629234596621245, "max_velocity": 0.1593330353498459}
+[settle] {"time": 2.4000000000000004, "ply_separation_max": 0.00017616146942600608, "max_velocity": 0.10387829691171646}
+[settle] {"time": 2.5, "ply_separation_max": 0.00018072973762173206, "max_velocity": 0.057734325528144836}
+[settle] {"time": 2.6, "ply_separation_max": 0.00017729619867168367, "max_velocity": 0.056660763919353485}
+[settle] {"time": 2.7, "ply_separation_max": 0.00017102909623645246, "max_velocity": 0.07562205940485}
+[settle] {"time": 2.8000000000000003, "ply_separation_max": 0.00016939628403633833, "max_velocity": 0.07786159962415695}
+[settle] {"time": 2.9000000000000004, "ply_separation_max": 0.00017189739446621388, "max_velocity": 0.0755874514579773}
+[settle] {"time": 3.0, "ply_separation_max": 0.00017549072799738497, "max_velocity": 0.05724586918950081}
+[settle] {"time": 3.1, "ply_separation_max": 0.00024910009233281016, "max_velocity": 0.07781381160020828}
+[settle] {"time": 3.2, "ply_separation_max": 0.0006824474548920989, "max_velocity": 0.0637032687664032}
+[settle] {"time": 3.3000000000000003, "ply_separation_max": 0.0010371488751843572, "max_velocity": 0.052132293581962585}
+[settle] {"time": 3.4000000000000004, "ply_separation_max": 0.0013284357264637947, "max_velocity": 0.04268966615200043}
+[settle] {"time": 3.5000000000000004, "ply_separation_max": 0.0015676894690841436, "max_velocity": 0.034945905208587646}
+[settle] {"time": 3.6, "ply_separation_max": 0.0017637305427342653, "max_velocity": 0.028596891090273857}
+[settle] {"time": 3.7, "ply_separation_max": 0.0019237665692344308, "max_velocity": 0.02342885732650757}
+[settle] {"time": 3.8000000000000003, "ply_separation_max": 0.0020509015303105116, "max_velocity": 0.019190536811947823}
+[settle] {"time": 3.9000000000000004, "ply_separation_max": 0.0021626590751111507, "max_velocity": 0.015721002593636513}
+[settle] {"time": 4.0, "ply_separation_max": 0.0022430052049458027, "max_velocity": 0.01287724170833826}
+[settle] {"time": 4.1000000000000005, "ply_separation_max": 0.0023216826375573874, "max_velocity": 0.010570083744823933}
+[settle] {"time": 4.2, "ply_separation_max": 0.0024478905834257603, "max_velocity": 0.00865725614130497}
+[settle] {"time": 4.300000000000001, "ply_separation_max": 0.0026678277645260096, "max_velocity": 0.007048539351671934}
+[settle] {"time": 4.4, "ply_separation_max": 0.00288776564411819, "max_velocity": 0.005869024898856878}
+[settle] {"time": 4.5, "ply_separation_max": 0.0031077039893716574, "max_velocity": 0.004797019530087709}
+[settle] {"time": 4.6000000000000005, "ply_separation_max": 0.0033276428002864122, "max_velocity": 0.00386834261007607}
+[settle] {"time": 4.7, "ply_separation_max": 0.003547581611201167, "max_velocity": 0.0033328605350106955}
+[settle] {"time": 4.800000000000001, "ply_separation_max": 0.0037675208877772093, "max_velocity": 0.0027977460995316505}
+[settle] {"time": 4.9, "ply_separation_max": 0.003987460397183895, "max_velocity": 0.002263260306790471}
+[settle] {"time": 5.0, "ply_separation_max": 0.004207400139421225, "max_velocity": 0.001763754989951849}
+=== branch A: learned-hold ===
+[learned-hold] {"time": 5.1, "ply_separation_max": 0.004427339881658554, "max_velocity": 0.001824228442274034}
+[learned-hold] {"time": 5.2, "ply_separation_max": 0.0046472796238958836, "max_velocity": 0.0018926931079477072}
+[learned-hold] {"time": 5.3, "ply_separation_max": 0.0048672198317945, "max_velocity": 0.00208249781280756}
+[learned-hold] {"time": 5.4, "ply_separation_max": 0.005087160039693117, "max_velocity": 0.001777587691321969}
+[learned-hold] {"time": 5.5, "ply_separation_max": 0.005307100247591734, "max_velocity": 0.0017545981099829078}
+[learned-hold] {"time": 5.6, "ply_separation_max": 0.005527039989829063, "max_velocity": 0.0017374831950291991}
+[learned-hold] {"time": 5.7, "ply_separation_max": 0.0057469806633889675, "max_velocity": 0.001865146099589765}
+[learned-hold] {"time": 5.8, "ply_separation_max": 0.005966920871287584, "max_velocity": 0.0017475897911936045}
+[learned-hold] {"time": 5.9, "ply_separation_max": 0.006186861544847488, "max_velocity": 0.0018443187000229955}
+[learned-hold] {"time": 6.0, "ply_separation_max": 0.006406801752746105, "max_velocity": 0.0017828119453042746}
+[learned-hold] {"time": 6.1, "ply_separation_max": 0.006626742426306009, "max_velocity": 0.001848552841693163}
+[learned-hold] {"time": 6.2, "ply_separation_max": 0.006846683099865913, "max_velocity": 0.0017691865796223283}
+[learned-hold] {"time": 6.3, "ply_separation_max": 0.0070666237734258175, "max_velocity": 0.0017196653643622994}
+[learned-hold] {"time": 6.4, "ply_separation_max": 0.007286564446985722, "max_velocity": 0.0017008765134960413}
+[learned-hold] {"time": 6.5, "ply_separation_max": 0.007506505120545626, "max_velocity": 0.001970123266801238}
+[learned-hold] {"time": 6.6, "ply_separation_max": 0.00772644579410553, "max_velocity": 0.0019215227803215384}
+[learned-hold] {"time": 6.7, "ply_separation_max": 0.007946386933326721, "max_velocity": 0.0018314588814973831}
+[learned-hold] {"time": 6.8, "ply_separation_max": 0.008166327141225338, "max_velocity": 0.0017286130459979177}
+[learned-hold] {"time": 6.9, "ply_separation_max": 0.00838626828044653, "max_velocity": 0.0018413237994536757}
+[learned-hold] {"time": 7.0, "ply_separation_max": 0.00860620941966772, "max_velocity": 0.0018587479135021567}
+[learned-hold] {"time": 7.1, "ply_separation_max": 0.008826149627566338, "max_velocity": 0.0017985047306865454}
+[learned-hold] {"time": 7.2, "ply_separation_max": 0.009046090766787529, "max_velocity": 0.001957773929461837}
+[learned-hold] {"time": 7.300000000000001, "ply_separation_max": 0.00926603190600872, "max_velocity": 0.0021323589608073235}
+[learned-hold] {"time": 7.4, "ply_separation_max": 0.009485972113907337, "max_velocity": 0.002200384857133031}
+[learned-hold] {"time": 7.5, "ply_separation_max": 0.009705913253128529, "max_velocity": 0.002154619200155139}
+[learned-hold] {"time": 7.6, "ply_separation_max": 0.00992585439234972, "max_velocity": 0.0023700655438005924}
+[learned-hold] {"time": 7.7, "ply_separation_max": 0.010145794600248337, "max_velocity": 0.0024735007900744677}
+[learned-hold] {"time": 7.800000000000001, "ply_separation_max": 0.010365735739469528, "max_velocity": 0.0019257233943790197}
+[learned-hold] {"time": 7.9, "ply_separation_max": 0.01058567687869072, "max_velocity": 0.0018101658206433058}
+[learned-hold] {"time": 8.0, "ply_separation_max": 0.010805618017911911, "max_velocity": 0.001991196069866419}
+[learned-hold] {"time": 8.1, "ply_separation_max": 0.011025558225810528, "max_velocity": 0.0019663337152451277}
+[learned-hold] {"time": 8.2, "ply_separation_max": 0.01124549936503172, "max_velocity": 0.0021177080925554037}
+[learned-hold] {"time": 8.3, "ply_separation_max": 0.01146544050425291, "max_velocity": 0.001777587691321969}
+[learned-hold] {"time": 8.4, "ply_separation_max": 0.011685381643474102, "max_velocity": 0.0017795567400753498}
+[learned-hold] {"time": 8.5, "ply_separation_max": 0.011905322782695293, "max_velocity": 0.00195173523388803}
+[learned-hold] {"time": 8.6, "ply_separation_max": 0.012125263921916485, "max_velocity": 0.0019675882067531347}
+[learned-hold] {"time": 8.7, "ply_separation_max": 0.012345204129815102, "max_velocity": 0.0019714944064617157}
+[learned-hold] {"time": 8.8, "ply_separation_max": 0.012565145269036293, "max_velocity": 0.0017743963981047273}
+[learned-hold] {"time": 8.9, "ply_separation_max": 0.012785086408257484, "max_velocity": 0.001784995081834495}
+[learned-hold] {"time": 9.0, "ply_separation_max": 0.013005026616156101, "max_velocity": 0.0019362756283953786}
+[learned-hold] {"time": 9.100000000000001, "ply_separation_max": 0.013224968686699867, "max_velocity": 0.0020516556687653065}
+[learned-hold] {"time": 9.2, "ply_separation_max": 0.013444908894598484, "max_velocity": 0.0021603084169328213}
+[learned-hold] {"time": 9.3, "ply_separation_max": 0.013664850033819675, "max_velocity": 0.0023578160908073187}
+[learned-hold] {"time": 9.4, "ply_separation_max": 0.013884791173040867, "max_velocity": 0.002094720723107457}
+[learned-hold] {"time": 9.5, "ply_separation_max": 0.014104732312262058, "max_velocity": 0.001917401677928865}
+[learned-hold] {"time": 9.600000000000001, "ply_separation_max": 0.01432467345148325, "max_velocity": 0.0019717891700565815}
+[learned-hold] {"time": 9.7, "ply_separation_max": 0.014544614590704441, "max_velocity": 0.002016752026975155}
+[learned-hold] {"time": 9.8, "ply_separation_max": 0.014764554798603058, "max_velocity": 0.0021203611977398396}
+[learned-hold] {"time": 9.9, "ply_separation_max": 0.014984496869146824, "max_velocity": 0.0021585761569440365}
+[learned-hold] {"time": 10.0, "ply_separation_max": 0.01520443707704544, "max_velocity": 0.002197231398895383}
+=== branch B: gd-hold (iteration-fair) ===
+[gd-hold] {"time": 5.1, "ply_separation_max": 0.00023308108211494982, "max_velocity": 0.5337063074111938}
+[gd-hold] {"time": 5.2, "ply_separation_max": 0.0003016853879671544, "max_velocity": 0.5560528039932251}
+[gd-hold] {"time": 5.3, "ply_separation_max": 0.00033540857839398086, "max_velocity": 0.2590203881263733}
+[gd-hold] {"time": 5.4, "ply_separation_max": 0.0003104091447312385, "max_velocity": 0.3168284595012665}
+[gd-hold] {"time": 5.5, "ply_separation_max": 0.0002507152676116675, "max_velocity": 0.3678193688392639}
+[gd-hold] {"time": 5.6, "ply_separation_max": 0.00020419868815224618, "max_velocity": 0.3750191926956177}
+[gd-hold] {"time": 5.7, "ply_separation_max": 0.0001949446595972404, "max_velocity": 0.3450663983821869}
+[gd-hold] {"time": 5.8, "ply_separation_max": 0.00021504670439753681, "max_velocity": 0.4833061099052429}
+[gd-hold] {"time": 5.9, "ply_separation_max": 0.00026123260613530874, "max_velocity": 0.44372913241386414}
+[gd-hold] {"time": 6.0, "ply_separation_max": 0.00030796759529039264, "max_velocity": 0.4016195237636566}
+[gd-hold] {"time": 6.1, "ply_separation_max": 0.00031648928415961564, "max_velocity": 0.36564117670059204}
+[gd-hold] {"time": 6.2, "ply_separation_max": 0.0002660560712683946, "max_velocity": 0.3269268870353699}
+[gd-hold] {"time": 6.3, "ply_separation_max": 0.00021740021475125104, "max_velocity": 0.36980587244033813}
+[gd-hold] {"time": 6.4, "ply_separation_max": 0.00018006630125455558, "max_velocity": 0.28599831461906433}
+[gd-hold] {"time": 6.5, "ply_separation_max": 0.0001905409008031711, "max_velocity": 0.36988648772239685}
+[gd-hold] {"time": 6.6, "ply_separation_max": 0.00024636785383336246, "max_velocity": 0.518082857131958}
+[gd-hold] {"time": 6.7, "ply_separation_max": 0.0003045500488951802, "max_velocity": 0.3807612955570221}
+[gd-hold] {"time": 6.8, "ply_separation_max": 0.00031869520898908377, "max_velocity": 0.45355188846588135}
+[gd-hold] {"time": 6.9, "ply_separation_max": 0.0002897541562560946, "max_velocity": 0.3103747069835663}
+[gd-hold] {"time": 7.0, "ply_separation_max": 0.0002335810859221965, "max_velocity": 0.33250856399536133}
+[gd-hold] {"time": 7.1, "ply_separation_max": 0.00019327973132021725, "max_velocity": 0.29002389311790466}
+[gd-hold] {"time": 7.2, "ply_separation_max": 0.00019774965767282993, "max_velocity": 0.38413530588150024}
+[gd-hold] {"time": 7.300000000000001, "ply_separation_max": 0.00021998565352987498, "max_velocity": 0.4539552628993988}
+[gd-hold] {"time": 7.4, "ply_separation_max": 0.00027535815024748445, "max_velocity": 0.5333290696144104}
+[gd-hold] {"time": 7.5, "ply_separation_max": 0.0003126352094113827, "max_velocity": 0.45688396692276}
+[gd-hold] {"time": 7.6, "ply_separation_max": 0.00029451283626258373, "max_velocity": 0.32207190990448}
+[gd-hold] {"time": 7.7, "ply_separation_max": 0.00024995612329803407, "max_velocity": 0.3446992039680481}
+[gd-hold] {"time": 7.800000000000001, "ply_separation_max": 0.00020618931739591062, "max_velocity": 0.5383116602897644}
+[gd-hold] {"time": 7.9, "ply_separation_max": 0.00018177891615778208, "max_velocity": 0.43641433119773865}
+[gd-hold] {"time": 8.0, "ply_separation_max": 0.00020908794249407947, "max_velocity": 0.5137552618980408}
+[gd-hold] {"time": 8.1, "ply_separation_max": 0.0002671084657777101, "max_velocity": 0.45349356532096863}
+[gd-hold] {"time": 8.2, "ply_separation_max": 0.0003059247974306345, "max_velocity": 0.4205440580844879}
+[gd-hold] {"time": 8.3, "ply_separation_max": 0.00031918007880449295, "max_velocity": 0.37108996510505676}
+[gd-hold] {"time": 8.4, "ply_separation_max": 0.00027770560700446367, "max_velocity": 0.3336816728115082}
+[gd-hold] {"time": 8.5, "ply_separation_max": 0.0002143700112355873, "max_velocity": 0.367028146982193}
+[gd-hold] {"time": 8.6, "ply_separation_max": 0.00018846946477424353, "max_velocity": 0.30423471331596375}
+[gd-hold] {"time": 8.7, "ply_separation_max": 0.00019859021995216608, "max_velocity": 0.4367656111717224}
+[gd-hold] {"time": 8.8, "ply_separation_max": 0.0002347541885683313, "max_velocity": 0.4839009642601013}
+[gd-hold] {"time": 8.9, "ply_separation_max": 0.00029264664044603705, "max_velocity": 0.45801830291748047}
+[gd-hold] {"time": 9.0, "ply_separation_max": 0.00031502702040597796, "max_velocity": 0.4266029894351959}
+[gd-hold] {"time": 9.100000000000001, "ply_separation_max": 0.00028922074125148356, "max_velocity": 0.41844165325164795}
+[gd-hold] {"time": 9.2, "ply_separation_max": 0.0002411261375527829, "max_velocity": 0.4012245535850525}
+[gd-hold] {"time": 9.3, "ply_separation_max": 0.00019839768356177956, "max_velocity": 0.37444519996643066}
+[gd-hold] {"time": 9.4, "ply_separation_max": 0.00018584603094495833, "max_velocity": 0.3611304759979248}
+[gd-hold] {"time": 9.5, "ply_separation_max": 0.00022068052203394473, "max_velocity": 0.5278120636940002}
+[gd-hold] {"time": 9.600000000000001, "ply_separation_max": 0.00027350385789759457, "max_velocity": 0.4654295742511749}
+[gd-hold] {"time": 9.7, "ply_separation_max": 0.0003167674585711211, "max_velocity": 0.4031809866428375}
+[gd-hold] {"time": 9.8, "ply_separation_max": 0.0003121576155535877, "max_velocity": 0.34774601459503174}
+[gd-hold] {"time": 9.9, "ply_separation_max": 0.0002542583388276398, "max_velocity": 0.3130480647087097}
+[gd-hold] {"time": 10.0, "ply_separation_max": 0.0002108644985128194, "max_velocity": 0.3633067309856415}
+=== branch C: gd-hold-wc (15 it/step ~ 12.4925 ms) ===
+[gd-hold-wc] {"time": 5.1, "ply_separation_max": 0.00028915886650793254, "max_velocity": 0.6751943826675415}
+[gd-hold-wc] {"time": 5.2, "ply_separation_max": 0.000406078586820513, "max_velocity": 0.7923132181167603}
+[gd-hold-wc] {"time": 5.3, "ply_separation_max": 0.0006385792512446642, "max_velocity": 0.9953256249427795}
+[gd-hold-wc] {"time": 5.4, "ply_separation_max": 0.0008302311762236059, "max_velocity": 0.8439091444015503}
+[gd-hold-wc] {"time": 5.5, "ply_separation_max": 0.0009090538951568305, "max_velocity": 0.3136448264122009}
+[gd-hold-wc] {"time": 5.6, "ply_separation_max": 0.0008137539844028652, "max_velocity": 0.3820759654045105}
+[gd-hold-wc] {"time": 5.7, "ply_separation_max": 0.000588751572649926, "max_velocity": 0.5684612989425659}
+[gd-hold-wc] {"time": 5.8, "ply_separation_max": 0.00042503734584897757, "max_velocity": 0.6097286939620972}
+[gd-hold-wc] {"time": 5.9, "ply_separation_max": 0.00032948682201094925, "max_velocity": 0.4428395628929138}
+[gd-hold-wc] {"time": 6.0, "ply_separation_max": 0.0003079826128669083, "max_velocity": 0.5262858867645264}
+[gd-hold-wc] {"time": 6.1, "ply_separation_max": 0.0004152651526965201, "max_velocity": 0.658410370349884}
+[gd-hold-wc] {"time": 6.2, "ply_separation_max": 0.0005515285301953554, "max_velocity": 0.755260169506073}
+[gd-hold-wc] {"time": 6.3, "ply_separation_max": 0.000698267191182822, "max_velocity": 0.8067907094955444}
+[gd-hold-wc] {"time": 6.4, "ply_separation_max": 0.0008021864341571927, "max_velocity": 0.5941604375839233}
+[gd-hold-wc] {"time": 6.5, "ply_separation_max": 0.0007680750568397343, "max_velocity": 0.3392927944660187}
+[gd-hold-wc] {"time": 6.6, "ply_separation_max": 0.0006109535461291671, "max_velocity": 0.49503985047340393}
+[gd-hold-wc] {"time": 6.7, "ply_separation_max": 0.0004671464266721159, "max_velocity": 0.5282838940620422}
+[gd-hold-wc] {"time": 6.8, "ply_separation_max": 0.0003276509523857385, "max_velocity": 0.4305499792098999}
+[gd-hold-wc] {"time": 6.9, "ply_separation_max": 0.0003305173013359308, "max_velocity": 0.47670477628707886}
+[gd-hold-wc] {"time": 7.0, "ply_separation_max": 0.00042896217200905085, "max_velocity": 0.6284646987915039}
+[gd-hold-wc] {"time": 7.1, "ply_separation_max": 0.0005216478602960706, "max_velocity": 0.8202756643295288}
+[gd-hold-wc] {"time": 7.2, "ply_separation_max": 0.0006395232048816979, "max_velocity": 0.8735322952270508}
+[gd-hold-wc] {"time": 7.300000000000001, "ply_separation_max": 0.0007866488303989172, "max_velocity": 0.684346079826355}
+[gd-hold-wc] {"time": 7.4, "ply_separation_max": 0.0007936541805975139, "max_velocity": 0.32089027762413025}
+[gd-hold-wc] {"time": 7.5, "ply_separation_max": 0.0006197947077453136, "max_velocity": 0.42384421825408936}
+[gd-hold-wc] {"time": 7.6, "ply_separation_max": 0.00046554472646676004, "max_velocity": 0.465331107378006}
+[gd-hold-wc] {"time": 7.7, "ply_separation_max": 0.0003914661065209657, "max_velocity": 0.41622447967529297}
+[gd-hold-wc] {"time": 7.800000000000001, "ply_separation_max": 0.00038471102016046643, "max_velocity": 0.49024975299835205}
+[gd-hold-wc] {"time": 7.9, "ply_separation_max": 0.00043926891521550715, "max_velocity": 0.5423029065132141}
+[gd-hold-wc] {"time": 8.0, "ply_separation_max": 0.0005499866092577577, "max_velocity": 0.6988537907600403}
+[gd-hold-wc] {"time": 8.1, "ply_separation_max": 0.0006484583718702197, "max_velocity": 0.5578891038894653}
+[gd-hold-wc] {"time": 8.2, "ply_separation_max": 0.0007376526482403278, "max_velocity": 0.3674352169036865}
+[gd-hold-wc] {"time": 8.3, "ply_separation_max": 0.0007180029060691595, "max_velocity": 0.29567861557006836}
+[gd-hold-wc] {"time": 8.4, "ply_separation_max": 0.0005847387365065515, "max_velocity": 0.4200051724910736}
+[gd-hold-wc] {"time": 8.5, "ply_separation_max": 0.00045596007839776576, "max_velocity": 0.4970187246799469}
+[gd-hold-wc] {"time": 8.6, "ply_separation_max": 0.00039656268199905753, "max_velocity": 0.3752332329750061}
+[gd-hold-wc] {"time": 8.7, "ply_separation_max": 0.000401320809032768, "max_velocity": 0.407539427280426}
+[gd-hold-wc] {"time": 8.8, "ply_separation_max": 0.0004816908040083945, "max_velocity": 0.5352878570556641}
+[gd-hold-wc] {"time": 8.9, "ply_separation_max": 0.0005511862109415233, "max_velocity": 0.6370105147361755}
+[gd-hold-wc] {"time": 9.0, "ply_separation_max": 0.0006767333834432065, "max_velocity": 0.5772417187690735}
+[gd-hold-wc] {"time": 9.100000000000001, "ply_separation_max": 0.0007506407564505935, "max_velocity": 0.27827346324920654}
+[gd-hold-wc] {"time": 9.2, "ply_separation_max": 0.00070312584284693, "max_velocity": 0.3010823428630829}
+[gd-hold-wc] {"time": 9.3, "ply_separation_max": 0.0005478159291669726, "max_velocity": 0.4329337775707245}
+[gd-hold-wc] {"time": 9.4, "ply_separation_max": 0.0004205186851322651, "max_velocity": 0.4695500433444977}
+[gd-hold-wc] {"time": 9.5, "ply_separation_max": 0.0003817677206825465, "max_velocity": 0.3556288480758667}
+[gd-hold-wc] {"time": 9.600000000000001, "ply_separation_max": 0.00034545696689747274, "max_velocity": 0.4232829809188843}
+[gd-hold-wc] {"time": 9.7, "ply_separation_max": 0.00040050619281828403, "max_velocity": 0.5709821581840515}
+[gd-hold-wc] {"time": 9.8, "ply_separation_max": 0.0005437945947051048, "max_velocity": 0.684321939945221}
+[gd-hold-wc] {"time": 9.9, "ply_separation_max": 0.000680488592479378, "max_velocity": 0.9081275463104248}
+[gd-hold-wc] {"time": 10.0, "ply_separation_max": 0.0007722372538410127, "max_velocity": 0.4306870102882385}
+=== gd-full: GD-only from rest ===
+[gd-full] {"time": 0.1, "ply_separation_max": 2.3942971893120557e-05, "max_velocity": 0.6144579648971558}
+[gd-full] {"time": 0.2, "ply_separation_max": 0.00011331650603096932, "max_velocity": 0.911121129989624}
+[gd-full] {"time": 0.30000000000000004, "ply_separation_max": 0.0002654868585523218, "max_velocity": 1.2248239517211914}
+[gd-full] {"time": 0.4, "ply_separation_max": 0.00045559133286587894, "max_velocity": 1.2832413911819458}
+[gd-full] {"time": 0.5, "ply_separation_max": 0.0004998011281713843, "max_velocity": 0.6752059459686279}
+[gd-full] {"time": 0.6000000000000001, "ply_separation_max": 0.00042135585681535304, "max_velocity": 0.7870026230812073}
+[gd-full] {"time": 0.7000000000000001, "ply_separation_max": 0.00030768883880227804, "max_velocity": 0.644173800945282}
+[gd-full] {"time": 0.8, "ply_separation_max": 0.00023130100453272462, "max_velocity": 0.45212438702583313}
+[gd-full] {"time": 0.9, "ply_separation_max": 0.00022089727281127125, "max_velocity": 0.3252427577972412}
+[gd-full] {"time": 1.0, "ply_separation_max": 0.00024600079632364213, "max_velocity": 0.5967400670051575}
+[gd-full] {"time": 1.1, "ply_separation_max": 0.00029134831856936216, "max_velocity": 0.318893700838089}
+[gd-full] {"time": 1.2000000000000002, "ply_separation_max": 0.00030089658685028553, "max_velocity": 0.30752888321876526}
+[gd-full] {"time": 1.3, "ply_separation_max": 0.0002826761337928474, "max_velocity": 0.26726529002189636}
+[gd-full] {"time": 1.4000000000000001, "ply_separation_max": 0.00023454205074813217, "max_velocity": 0.31306472420692444}
+[gd-full] {"time": 1.5, "ply_separation_max": 0.00019610839080996811, "max_velocity": 0.29782095551490784}
+[gd-full] {"time": 1.6, "ply_separation_max": 0.00019036319281440228, "max_velocity": 0.2819523215293884}
+[gd-full] {"time": 1.7000000000000002, "ply_separation_max": 0.000224715331569314, "max_velocity": 0.428326815366745}
+[gd-full] {"time": 1.8, "ply_separation_max": 0.000281648215604946, "max_velocity": 0.5188552141189575}
+[gd-full] {"time": 1.9000000000000001, "ply_separation_max": 0.0003066921199206263, "max_velocity": 0.3300358057022095}
+[gd-full] {"time": 2.0, "ply_separation_max": 0.00029734490090049803, "max_velocity": 0.21948398649692535}
+[gd-full] {"time": 2.1, "ply_separation_max": 0.00026221442385576665, "max_velocity": 0.28634533286094666}
+[gd-full] {"time": 2.2, "ply_separation_max": 0.00021807316807098687, "max_velocity": 0.2905857563018799}
+[gd-full] {"time": 2.3000000000000003, "ply_separation_max": 0.00020056715584360063, "max_velocity": 0.3575363755226135}
+[gd-full] {"time": 2.4000000000000004, "ply_separation_max": 0.00021880930580664426, "max_velocity": 0.4260740280151367}
+[gd-full] {"time": 2.5, "ply_separation_max": 0.00024774982011877, "max_velocity": 0.441659539937973}
+[gd-full] {"time": 2.6, "ply_separation_max": 0.00028907577507197857, "max_velocity": 0.39120984077453613}
+[gd-full] {"time": 2.7, "ply_separation_max": 0.00030489792698062956, "max_velocity": 0.36247938871383667}
+[gd-full] {"time": 2.8000000000000003, "ply_separation_max": 0.0002721901691984385, "max_velocity": 0.26433712244033813}
+[gd-full] {"time": 2.9000000000000004, "ply_separation_max": 0.00023170113854575902, "max_velocity": 0.38594090938568115}
+[gd-full] {"time": 3.0, "ply_separation_max": 0.00019492451974656433, "max_velocity": 0.2968404293060303}
+[gd-full] {"time": 3.1, "ply_separation_max": 0.00019727945618797094, "max_velocity": 0.38712775707244873}
+[gd-full] {"time": 3.2, "ply_separation_max": 0.0002466177102178335, "max_velocity": 0.5691152811050415}
+[gd-full] {"time": 3.3000000000000003, "ply_separation_max": 0.0003032129316125065, "max_velocity": 0.48988622426986694}
+[gd-full] {"time": 3.4000000000000004, "ply_separation_max": 0.0003203465021215379, "max_velocity": 0.2781001031398773}
+[gd-full] {"time": 3.5000000000000004, "ply_separation_max": 0.0002905695291701704, "max_velocity": 0.3105546534061432}
+[gd-full] {"time": 3.6, "ply_separation_max": 0.0002348811976844445, "max_velocity": 0.3328777849674225}
+[gd-full] {"time": 3.7, "ply_separation_max": 0.00019987585255876184, "max_velocity": 0.3228088319301605}
+[gd-full] {"time": 3.8000000000000003, "ply_separation_max": 0.00019910410628654063, "max_velocity": 0.4917066991329193}
+[gd-full] {"time": 3.9000000000000004, "ply_separation_max": 0.00022657187946606427, "max_velocity": 0.4501844346523285}
+[gd-full] {"time": 4.0, "ply_separation_max": 0.000281808665022254, "max_velocity": 0.38621997833251953}
+[gd-full] {"time": 4.1000000000000005, "ply_separation_max": 0.0003161128843203187, "max_velocity": 0.4260873794555664}
+[gd-full] {"time": 4.2, "ply_separation_max": 0.00030443721334449947, "max_velocity": 0.3785674273967743}
+[gd-full] {"time": 4.300000000000001, "ply_separation_max": 0.0002573591482359916, "max_velocity": 0.38590529561042786}
+[gd-full] {"time": 4.4, "ply_separation_max": 0.00020914984634146094, "max_velocity": 0.48018354177474976}
+[gd-full] {"time": 4.5, "ply_separation_max": 0.00018542754696682096, "max_velocity": 0.2634330987930298}
+[gd-full] {"time": 4.6000000000000005, "ply_separation_max": 0.00020811401191167533, "max_velocity": 0.462689071893692}
+[gd-full] {"time": 4.7, "ply_separation_max": 0.0002593215322121978, "max_velocity": 0.49327510595321655}
+[gd-full] {"time": 4.800000000000001, "ply_separation_max": 0.00031130254501476884, "max_velocity": 0.5096776485443115}
+[gd-full] {"time": 4.9, "ply_separation_max": 0.0003129255201201886, "max_velocity": 0.35594066977500916}
+[gd-full] {"time": 5.0, "ply_separation_max": 0.0002675923751667142, "max_velocity": 0.4768688380718231}
+[gd-full] {"time": 5.1000000000000005, "ply_separation_max": 0.0002189479855587706, "max_velocity": 0.3039505183696747}
+[gd-full] {"time": 5.2, "ply_separation_max": 0.00018501195881981403, "max_velocity": 0.31225159764289856}
+[gd-full] {"time": 5.300000000000001, "ply_separation_max": 0.00019137898925691843, "max_velocity": 0.399444043636322}
+[gd-full] {"time": 5.4, "ply_separation_max": 0.00024296980700455606, "max_velocity": 0.5057151913642883}
+[gd-full] {"time": 5.5, "ply_separation_max": 0.00029903382528573275, "max_velocity": 0.47966378927230835}
+[gd-full] {"time": 5.6000000000000005, "ply_separation_max": 0.0003153158468194306, "max_velocity": 0.47477564215660095}
+[gd-full] {"time": 5.7, "ply_separation_max": 0.00028917810413986444, "max_velocity": 0.3686749041080475}
+[gd-full] {"time": 5.800000000000001, "ply_separation_max": 0.00023540684196632355, "max_velocity": 0.4036329686641693}
+[gd-full] {"time": 5.9, "ply_separation_max": 0.00019688854808919132, "max_velocity": 0.27994585037231445}
+[gd-full] {"time": 6.0, "ply_separation_max": 0.00019238548702560365, "max_velocity": 0.3314337432384491}
+[gd-full] {"time": 6.1000000000000005, "ply_separation_max": 0.00021547563665080816, "max_velocity": 0.42565682530403137}
+[gd-full] {"time": 6.2, "ply_separation_max": 0.0002766350226011127, "max_velocity": 0.4624980092048645}
+[gd-full] {"time": 6.300000000000001, "ply_separation_max": 0.0003235207113903016, "max_velocity": 0.39585161209106445}
+[gd-full] {"time": 6.4, "ply_separation_max": 0.00030334267648868263, "max_velocity": 0.3317081034183502}
+[gd-full] {"time": 6.5, "ply_separation_max": 0.0002562536974437535, "max_velocity": 0.37896203994750977}
+[gd-full] {"time": 6.6000000000000005, "ply_separation_max": 0.00021349673625081778, "max_velocity": 0.31370896100997925}
+[gd-full] {"time": 6.7, "ply_separation_max": 0.00018863218429032713, "max_velocity": 0.4223344922065735}
+[gd-full] {"time": 6.800000000000001, "ply_separation_max": 0.0002120352874044329, "max_velocity": 0.4629778563976288}
+[gd-full] {"time": 6.9, "ply_separation_max": 0.0002600682491902262, "max_velocity": 0.5495712757110596}
+[gd-full] {"time": 7.000000000000001, "ply_separation_max": 0.00030192109989002347, "max_velocity": 0.3805730640888214}
+[gd-full] {"time": 7.1000000000000005, "ply_separation_max": 0.00032176831155084074, "max_velocity": 0.4598313570022583}
+[gd-full] {"time": 7.2, "ply_separation_max": 0.00028447876684367657, "max_velocity": 0.42123231291770935}
+[gd-full] {"time": 7.300000000000001, "ply_separation_max": 0.00022859337332192808, "max_velocity": 0.33412519097328186}
+[gd-full] {"time": 7.4, "ply_separation_max": 0.00020420430519152433, "max_velocity": 0.3266908526420593}
+[gd-full] {"time": 7.500000000000001, "ply_separation_max": 0.00019895622972398996, "max_velocity": 0.43410515785217285}
+[gd-full] {"time": 7.6000000000000005, "ply_separation_max": 0.00023921871616039425, "max_velocity": 0.48735305666923523}
+[gd-full] {"time": 7.7, "ply_separation_max": 0.0002928218455053866, "max_velocity": 0.4089840054512024}
+[gd-full] {"time": 7.800000000000001, "ply_separation_max": 0.00030839224928058684, "max_velocity": 0.3389758765697479}
+[gd-full] {"time": 7.9, "ply_separation_max": 0.0002945947053376585, "max_velocity": 0.34241729974746704}
+[gd-full] {"time": 8.0, "ply_separation_max": 0.00024535489501431584, "max_velocity": 0.3084755837917328}
+[gd-full] {"time": 8.1, "ply_separation_max": 0.00020264404884073883, "max_velocity": 0.2853410243988037}
+[gd-full] {"time": 8.200000000000001, "ply_separation_max": 0.00020783244690392166, "max_velocity": 0.41066327691078186}
+[gd-full] {"time": 8.3, "ply_separation_max": 0.0002281863708049059, "max_velocity": 0.4134591221809387}
+[gd-full] {"time": 8.4, "ply_separation_max": 0.0002783948148135096, "max_velocity": 0.45609450340270996}
+[gd-full] {"time": 8.5, "ply_separation_max": 0.00031823100289329886, "max_velocity": 0.39288899302482605}
+[gd-full] {"time": 8.600000000000001, "ply_separation_max": 0.0003010304062627256, "max_velocity": 0.3338986337184906}
+[gd-full] {"time": 8.700000000000001, "ply_separation_max": 0.0002549767086748034, "max_velocity": 0.3052029311656952}
+[gd-full] {"time": 8.8, "ply_separation_max": 0.0002138619020115584, "max_velocity": 0.35505208373069763}
+[gd-full] {"time": 8.9, "ply_separation_max": 0.00018455217650625855, "max_velocity": 0.3842763304710388}
+[gd-full] {"time": 9.0, "ply_separation_max": 0.00021153828129172325, "max_velocity": 0.5161011219024658}
+[gd-full] {"time": 9.100000000000001, "ply_separation_max": 0.00026192970108240843, "max_velocity": 0.47998979687690735}
+[gd-full] {"time": 9.200000000000001, "ply_separation_max": 0.0003099153400398791, "max_velocity": 0.43595001101493835}
+[gd-full] {"time": 9.3, "ply_separation_max": 0.0003222176164854318, "max_velocity": 0.24275340139865875}
+[gd-full] {"time": 9.4, "ply_separation_max": 0.00027406273875385523, "max_velocity": 0.3530421257019043}
+[gd-full] {"time": 9.5, "ply_separation_max": 0.00021936184202786535, "max_velocity": 0.347771018743515}
+[gd-full] {"time": 9.600000000000001, "ply_separation_max": 0.0001911406870931387, "max_velocity": 0.3483681380748749}
+[gd-full] {"time": 9.700000000000001, "ply_separation_max": 0.0001964879484148696, "max_velocity": 0.3717462420463562}
+[gd-full] {"time": 9.8, "ply_separation_max": 0.00023818336194381118, "max_velocity": 0.4601995348930359}
+[gd-full] {"time": 9.9, "ply_separation_max": 0.0002917131350841373, "max_velocity": 0.49963319301605225}
+[gd-full] {"time": 10.0, "ply_separation_max": 0.0003159527259413153, "max_velocity": 0.42514827847480774}
+{
+  "config": "hold-compare",
+  "settle_s": 5.0,
+  "hold_s": 5.0,
+  "iters_per_step": 50,
+  "dt": 0.0033333333333333335,
+  "n_vertices": 8450,
+  "n_bonds": 4225,
+  "branches": {
+    "settle": {
+      "branch": "settle",
+      "steps": 1500,
+      "iters_per_step": 50,
+      "seconds": 19.18,
+      "ms_per_step": 12.7865,
+      "ms_per_iteration": 0.2557
+    },
+    "learned-hold": {
+      "branch": "learned-hold",
+      "steps": 1500,
+      "iters_per_step": 50,
+      "seconds": 18.739,
+      "ms_per_step": 12.4925,
+      "ms_per_iteration": 0.2498
+    },
+    "gd-hold": {
+      "branch": "gd-hold",
+      "steps": 1500,
+      "iters_per_step": 50,
+      "seconds": 63.951,
+      "ms_per_step": 42.6342,
+      "ms_per_iteration": 0.8527
+    },
+    "gd-hold-wc": {
+      "branch": "gd-hold-wc",
+      "steps": 1500,
+      "iters_per_step": 15,
+      "seconds": 19.692,
+      "ms_per_step": 13.1279,
+      "ms_per_iteration": 0.8752
+    },
+    "gd-full": {
+      "branch": "gd-full",
+      "steps": 3000,
+      "iters_per_step": 50,
+      "seconds": 127.088,
+      "ms_per_step": 42.3626,
+      "ms_per_iteration": 0.8473
+    }
+  },
+  "settled_gap_max_mm": 4.207400139421225,
+  "settled_gap_mean_mm": 0.04407458254718222,
+  "wallclock_fair_gd_iters": 15,
+  "growth_fits": {
+    "learned-hold": {
+      "growth_mm_per_s": 2.199409001438719,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 6.406801752746105,
+      "gap_end_mm": 15.20443707704544,
+      "gap_max_mm": 15.20443707704544
+    },
+    "gd-hold": {
+      "growth_mm_per_s": -0.0009662915114069917,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 0.30796759529039264,
+      "gap_end_mm": 0.2108644985128194,
+      "gap_max_mm": 0.31918007880449295
+    },
+    "gd-hold-wc": {
+      "growth_mm_per_s": 0.002585226381505821,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 0.3079826128669083,
+      "gap_end_mm": 0.7722372538410127,
+      "gap_max_mm": 0.8021864341571927
+    },
+    "gd-full": {
+      "growth_mm_per_s": 0.00144105433719232,
+      "fit_window_s": [
+        6.0,
+        10.0
+      ],
+      "gap_start_mm": 0.19238548702560365,
+      "gap_end_mm": 0.3159527259413153,
+      "gap_max_mm": 0.3235207113903016
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "config": "sheet-100",
+  "scene": "sheet",
+  "duration_s": 6.0,
+  "dt": 0.0033333333333333335,
+  "learned_iters_per_step": 5,
+  "n_vertices": 4225,
+  "n_free": 4221,
+  "n_bonds": null,
+  "mean_free_vertex_weight_N": 0.00046470528697682315,
+  "res_tol_N_rms": 0.00011617632174420579,
+  "vel_tol_m_s": 0.005,
+  "gd_iter_cap": 200,
+  "lbfgs_iter_cap": 60,
+  "branches": {
+    "learned-full": {
+      "branch": "learned-full",
+      "stepper": "learned",
+      "steps": 1800,
+      "seconds": 3.993,
+      "wallclock_total_s": 3.993,
+      "inner_iterations_total": 9000,
+      "ms_per_step": 2.2182,
+      "ms_per_inner_iteration": 0.4436,
+      "first_statics_grade": null
+    },
+    "learned-full-it50": {
+      "branch": "learned-full-it50",
+      "stepper": "learned",
+      "steps": 1800,
+      "seconds": 25.944,
+      "wallclock_total_s": 25.944,
+      "inner_iterations_total": 90000,
+      "ms_per_step": 14.4136,
+      "ms_per_inner_iteration": 0.2883,
+      "first_statics_grade": null
+    },
+    "hybrid-gd-s2": {
+      "branch": "hybrid-gd-s2",
+      "stepper": "gd",
+      "steps": 1200,
+      "seconds": 200.463,
+      "wallclock_total_s": 201.949,
+      "inner_iterations_total": 236368,
+      "ms_per_step": 167.0529,
+      "ms_per_inner_iteration": 0.8481,
+      "first_statics_grade": null,
+      "prefix_wallclock_s": 1.485,
+      "prefix_inner_iterations": 3000,
+      "switch_time_s": 2.0
+    },
+    "hybrid-lbfgs-s2": {
+      "branch": "hybrid-lbfgs-s2",
+      "stepper": "lbfgs",
+      "steps": 1200,
+      "seconds": 174.733,
+      "wallclock_total_s": 176.218,
+      "inner_iterations_total": 72000,
+      "ms_per_step": 145.6104,
+      "ms_per_inner_iteration": 2.4268,
+      "first_statics_grade": null,
+      "prefix_wallclock_s": 1.485,
+      "prefix_inner_iterations": 3000,
+      "switch_time_s": 2.0
+    },
+    "gd-full": {
+      "branch": "gd-full",
+      "stepper": "gd",
+      "steps": 1800,
+      "seconds": 267.337,
+      "wallclock_total_s": 267.337,
+      "inner_iterations_total": 343590,
+      "ms_per_step": 148.5207,
+      "ms_per_inner_iteration": 0.7781,
+      "first_statics_grade": null
+    }
+  }
+}

@@ -19,7 +19,8 @@ RESULTS = Path(__file__).resolve().parent.parent / "results"
 FRAMES = RESULTS / "frames"
 N = 65
 ELASTIC_KEYS = ("stretching", "bending", "cloth_contact", "ortho_membrane", "stitch")
-SCENES = ["laminate-stock", "sheet-20", "sheet-100", "iso-control"]
+SCENES = ["laminate-stock", "sheet-20", "sheet-100", "iso-control",
+          "laminate-qs", "laminate-floor"]
 LABELS = {
     "learned-full": "pure learned",
     "learned-full-it50": "pure learned, 50 it/step",
@@ -127,14 +128,20 @@ def main():
     if "branches" in table[scene]:
         res_tol = table[scene]["res_tol_N_rms"]
         vel_tol = table[scene]["vel_tol_m_s"]
-        money = ["learned-full", "gd-full", "hybrid-gd-s2", "hybrid-lbfgs-s2"]
+        money = [("laminate-stock", "learned-full", None, "C3"),
+                 ("laminate-stock", "gd-full", None, "C0"),
+                 ("laminate-stock", "hybrid-gd-s2", None, "C2"),
+                 ("laminate-stock", "hybrid-lbfgs-s2", None, "C8"),
+                 ("laminate-qs", "hybrid-qs-lbfgs-s2",
+                  "hybrid: learned→quasi-static L-BFGS @ t=2 s", "C6")]
         fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.8))
-        for name in money:
-            if (scene, name) not in all_rows:
+        for mscene, name, lbl0, c in money:
+            if (mscene, name) not in all_rows:
                 continue
-            rows = all_rows[(scene, name)]
-            lbl = LABELS.get(name, f"hybrid: learned→{name.split('-')[1].upper()} @ t={name.split('-s')[1]} s")
-            c = COLORS.get(name, "k")
+            rows = all_rows[(mscene, name)]
+            lbl = lbl0 or LABELS.get(name) or (
+                f"hybrid: learned→{name.split('-')[1].upper()}"
+                f" @ t={name.split('-s')[1]} s")
             wc = [r["wallclock_s"] for r in rows]
             axes[0].semilogy(wc, [r["residual_rms"] for r in rows], color=c, lw=1.8, label=lbl)
             axes[1].semilogy(wc, [r["max_velocity"] for r in rows], color=c, lw=1.8, label=lbl)
@@ -161,25 +168,34 @@ def main():
 
         # ------------------------------------------ switch sensitivity --------
         hybrids = sorted([n for n in table[scene]["branches"] if n.startswith("hybrid")],
+                         # qs/floor scenes are plotted in the money shot, not here
                          key=lambda n: (float(n.split("-s")[1]), n))
         fig, axes = plt.subplots(1, 3, figsize=(15, 4.4))
-        for pol, marker in (("lbfgs", "o"), ("gd", "s")):
-            ns = [n for n in hybrids if f"-{pol}-" in n]
+        pols = [("laminate-stock", "lbfgs", "o-", "polish=L-BFGS (dynamic)"),
+                ("laminate-stock", "gd", "s-", "polish=GD (dynamic)"),
+                ("laminate-qs", "qs-lbfgs", "D--", "polish=quasi-static L-BFGS")]
+        for pscene, pol, marker, lbl in pols:
+            if "branches" not in table.get(pscene, {}):
+                continue
+            ns = sorted([n for n in table[pscene]["branches"]
+                         if n.startswith(f"hybrid-{pol}-s")],
+                        key=lambda n: float(n.split("-s")[1]))
             if not ns:
                 continue
-            sw = [table[scene]["branches"][n]["switch_time_s"] for n in ns]
-            sg = [table[scene]["branches"][n]["statics_grade"] for n in ns]
-            wc = [s["wallclock_s"] if s else np.nan for s in sg]
-            tt = [s["time"] if s else np.nan for s in sg]
-            gp = [table[scene]["branches"][n]["gap_max_polish_mm"] for n in ns]
-            axes[0].plot(sw, wc, marker + "-", label=f"polish={pol.upper()}")
-            axes[1].plot(sw, tt, marker + "-", label=f"polish={pol.upper()}")
-            axes[2].plot(sw, gp, marker + "-", label=f"polish={pol.upper()}")
+            br = table[pscene]["branches"]
+            sw = [br[n]["switch_time_s"] for n in ns]
+            axes[0].plot(sw, [br[n]["wallclock_total_s"] for n in ns], marker, label=lbl)
+            axes[1].semilogy(sw, [max(br[n]["final_max_velocity"], 1e-5) for n in ns],
+                             marker, label=lbl)
+            axes[2].plot(sw, [br[n]["gap_max_polish_mm"] for n in ns], marker, label=lbl)
         lf = table[scene]["branches"]["learned-full"]["wallclock_total_s"]
+        axes[0].axhline(lf, color="k", ls="-", lw=1, alpha=0.5,
+                        label="learned-only wall-clock (10 s sim)")
         axes[0].axhline(2 * lf, color="k", ls=":", lw=1.2,
-                        label="2× learned-only wall-clock (004 bar)")
-        axes[0].set_ylabel("wall-clock to sustained statics-grade [s]")
-        axes[1].set_ylabel("sim time to sustained statics-grade [s]")
+                        label="2× learned-only (004 cost bar)")
+        axes[0].set_ylabel("total wall-clock for the 10 s rollout [s]")
+        axes[1].axhline(0.005, color="k", ls=":", lw=1.2, label="5 mm/s settled bar")
+        axes[1].set_ylabel("final max |v| [m/s] (qs: displacement/dt = 0)")
         axes[2].axhline(1.0, color="k", ls=":", lw=1, label="1 mm criterion")
         axes[2].set_ylabel("max gap during polish [mm]")
         for ax in axes:
@@ -232,17 +248,20 @@ def main():
         fb = faces[: len(faces) // 2]
         cells = np.column_stack([np.full(len(fb), 3), fb]).ravel()
         EXAG = 20.0
-        cases = [c for c in ("learned-full", "hybrid-lbfgs-s2") if
-                 (d / f"positions-{c}.npy").exists()]
+        cases = [(d, c) for c in ("learned-full", "hybrid-lbfgs-s2")
+                 if (d / f"positions-{c}.npy").exists()]
+        dq = RESULTS / "laminate-qs"
+        if (dq / "positions-hybrid-qs-lbfgs-s2.npy").exists():
+            cases.append((dq, "hybrid-qs-lbfgs-s2"))
         gmax = 0.0
         fields = {}
-        for case in cases:
-            p = np.load(d / f"positions-{case}.npy")
+        for dd, case in cases:
+            p = np.load(dd / f"positions-{case}.npy")
             V = p.shape[0] // 2
             g = np.linalg.norm(p[V:] - p[:V], axis=1)
             fields[case] = (p, V, g)
             gmax = max(gmax, g.max() * 1000)
-        for case in cases:
+        for dd, case in cases:
             p, V, g = fields[case]
             plot = pv.Plotter(window_size=(1100, 850), off_screen=True)
             plot.set_background("#ffffff")

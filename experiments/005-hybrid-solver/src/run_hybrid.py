@@ -106,13 +106,23 @@ def run_branch(name, solver, model, state, control, steps, V, out, check_stride,
     snapshots = {}
     inner_total = 0
     first_statics = None
+    qs = stepper.startswith("qs-")
+    base_stepper = stepper[3:] if qs else stepper
     for s in range(1, steps + 1):
         measure = (s % check_stride == 0) or s == steps
-        if stepper == "learned":
+        if qs:
+            # quasi-static polish: kill all momentum each step; the IP minimization
+            # becomes a proximal-point iteration on the static energy, so the
+            # trajectory converges to true static equilibrium. finish() recomputes
+            # velocity as displacement/dt, so max_velocity still measures progress.
+            state.velocity.zero_()
+            if state.previous_velocity is not None:
+                state.previous_velocity.zero_()
+        if base_stepper == "learned":
             terms, extra = learned_step(solver, state, control, iters, measure,
                                         measure_residual=measure)
             inner_total += iters
-        elif stepper == "gd":
+        elif base_stepper == "gd":
             terms, extra = gd_step(solver, state, control, iter_cap, tol,
                                    measure, ls_state)
             inner_total += extra["inner_iters"]
@@ -239,7 +249,7 @@ def main():
             print(f"=== {name}: polish {rest_steps} steps from t={t_sw}s "
                   f"(prefix {snap['wallclock_s']:.1f}s wc) ===", flush=True)
             st = snapshot_state(snap["state"])
-            cap = gd_cap if pol == "gd" else lbfgs_cap
+            cap = gd_cap if pol.endswith("gd") else lbfgs_cap
             perf, _ = run_branch(name, solver, model, st, control, rest_steps, V,
                                  out, check_stride, pol, dt, t_sw,
                                  snap["wallclock_s"], iter_cap=cap, tol=res_tol,
@@ -254,7 +264,7 @@ def main():
         name = f"{pol}-full"
         print(f"=== {name}: from rest, {steps_total} steps ===", flush=True)
         st = State(model.rest.clone(), torch.zeros_like(model.rest))
-        cap = gd_cap if pol == "gd" else lbfgs_cap
+        cap = gd_cap if pol.endswith("gd") else lbfgs_cap
         perf, _ = run_branch(name, solver, model, st, control, steps_total, V,
                              out, check_stride, pol, dt, 0.0, 0.0, iter_cap=cap,
                              tol=res_tol, history=lbfgs_hist, **common)

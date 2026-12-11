@@ -1,0 +1,42 @@
+{
+  "config": "laminate-floor",
+  "scene": "laminate",
+  "duration_s": 10.0,
+  "dt": 0.0033333333333333335,
+  "learned_iters_per_step": 50,
+  "n_vertices": 8450,
+  "n_free": 8442,
+  "n_bonds": 4225,
+  "mean_free_vertex_weight_N": 0.00046470528697682315,
+  "res_tol_N_rms": 9.294105739536463e-06,
+  "vel_tol_m_s": 0.005,
+  "gd_iter_cap": 200,
+  "lbfgs_iter_cap": 60,
+  "branches": {
+    "learned-full": {
+      "branch": "learned-full",
+      "stepper": "learned",
+      "steps": 3000,
+      "seconds": 38.243,
+      "wallclock_total_s": 38.243,
+      "inner_iterations_total": 150000,
+      "ms_per_step": 12.7478,
+      "ms_per_inner_iteration": 0.255,
+      "first_statics_grade": null
+    },
+    "hybrid-lbfgs-s2": {
+      "branch": "hybrid-lbfgs-s2",
+      "stepper": "lbfgs",
+      "steps": 2400,
+      "seconds": 263.297,
+      "wallclock_total_s": 271.105,
+      "inner_iterations_total": 68462,
+      "ms_per_step": 109.707,
+      "ms_per_inner_iteration": 3.8459,
+      "first_statics_grade": null,
+      "prefix_wallclock_s": 7.808,
+      "prefix_inner_iterations": 30000,
+      "switch_time_s": 2.0
+    }
+  }
+}

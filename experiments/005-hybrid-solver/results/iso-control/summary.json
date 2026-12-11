@@ -1,0 +1,71 @@
+{
+  "config": "iso-control",
+  "scene": "sheet",
+  "duration_s": 6.0,
+  "dt": 0.0033333333333333335,
+  "learned_iters_per_step": 5,
+  "n_vertices": 4225,
+  "n_free": 4221,
+  "n_bonds": null,
+  "mean_free_vertex_weight_N": 0.00046470528697682315,
+  "res_tol_N_rms": 0.00011617632174420579,
+  "vel_tol_m_s": 0.005,
+  "gd_iter_cap": 200,
+  "lbfgs_iter_cap": 60,
+  "branches": {
+    "learned-full": {
+      "branch": "learned-full",
+      "stepper": "learned",
+      "steps": 1800,
+      "seconds": 3.662,
+      "wallclock_total_s": 3.662,
+      "inner_iterations_total": 9000,
+      "ms_per_step": 2.0344,
+      "ms_per_inner_iteration": 0.4069,
+      "first_statics_grade": {
+        "time": 5.0,
+        "wallclock_s": 3.0878,
+        "step": 1500
+      }
+    },
+    "hybrid-gd-s2": {
+      "branch": "hybrid-gd-s2",
+      "stepper": "gd",
+      "steps": 1200,
+      "seconds": 28.62,
+      "wallclock_total_s": 30.004,
+      "inner_iterations_total": 33793,
+      "ms_per_step": 23.8502,
+      "ms_per_inner_iteration": 0.8469,
+      "first_statics_grade": null,
+      "prefix_wallclock_s": 1.384,
+      "prefix_inner_iterations": 3000,
+      "switch_time_s": 2.0
+    },
+    "hybrid-lbfgs-s2": {
+      "branch": "hybrid-lbfgs-s2",
+      "stepper": "lbfgs",
+      "steps": 1200,
+      "seconds": 13.721,
+      "wallclock_total_s": 15.105,
+      "inner_iterations_total": 9331,
+      "ms_per_step": 11.4342,
+      "ms_per_inner_iteration": 1.4705,
+      "first_statics_grade": null,
+      "prefix_wallclock_s": 1.384,
+      "prefix_inner_iterations": 3000,
+      "switch_time_s": 2.0
+    },
+    "gd-full": {
+      "branch": "gd-full",
+      "stepper": "gd",
+      "steps": 1800,
+      "seconds": 61.797,
+      "wallclock_total_s": 61.797,
+      "inner_iterations_total": 77688,
+      "ms_per_step": 34.3318,
+      "ms_per_inner_iteration": 0.7955,
+      "first_statics_grade": null
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "config": "smoke",
+  "scene": "laminate",
+  "duration_s": 0.6,
+  "dt": 0.0033333333333333335,
+  "learned_iters_per_step": 50,
+  "n_vertices": 578,
+  "n_free": 570,
+  "n_bonds": 289,
+  "mean_free_vertex_weight_N": 0.006857319301343524,
+  "res_tol_N_rms": 0.0003428659650671762,
+  "vel_tol_m_s": 0.005,
+  "gd_iter_cap": 200,
+  "lbfgs_iter_cap": 60,
+  "branches": {
+    "learned-full": {
+      "branch": "learned-full",
+      "stepper": "learned",
+      "steps": 180,
+      "seconds": 2.528,
+      "wallclock_total_s": 2.528,
+      "inner_iterations_total": 9000,
+      "ms_per_step": 14.0454,
+      "ms_per_inner_iteration": 0.2809,
+      "first_statics_grade": null
+    },
+    "hybrid-gd-s0.2": {
+      "branch": "hybrid-gd-s0.2",
+      "stepper": "gd",
+      "steps": 120,
+      "seconds": 14.173,
+      "wallclock_total_s": 15.165,
+      "inner_iterations_total": 16385,
+      "ms_per_step": 118.1049,
+      "ms_per_inner_iteration": 0.865,
+      "first_statics_grade": null,
+      "prefix_wallclock_s": 0.992,
+      "prefix_inner_iterations": 3000,
+      "switch_time_s": 0.2
+    },
+    "hybrid-lbfgs-s0.2": {
+      "branch": "hybrid-lbfgs-s0.2",
+      "stepper": "lbfgs",
+      "steps": 120,
+      "seconds": 33.808,
+      "wallclock_total_s": 34.8,
+      "inner_iterations_total": 6647,
+      "ms_per_step": 281.7322,
+      "ms_per_inner_iteration": 5.0862,
+      "first_statics_grade": null,
+      "prefix_wallclock_s": 0.992,
+      "prefix_inner_iterations": 3000,
+      "switch_time_s": 0.2
+    },
+    "gd-full": {
+      "branch": "gd-full",
+      "stepper": "gd",
+      "steps": 180,
+      "seconds": 20.094,
+      "wallclock_total_s": 20.094,
+      "inner_iterations_total": 23526,
+      "ms_per_step": 111.633,
+      "ms_per_inner_iteration": 0.8541,
+      "first_statics_grade": null
+    },
+    "lbfgs-full": {
+      "branch": "lbfgs-full",
+      "stepper": "lbfgs",
+      "steps": 180,
+      "seconds": 51.439,
+      "wallclock_total_s": 51.439,
+      "inner_iterations_total": 10623,
+      "ms_per_step": 285.7707,
+      "ms_per_inner_iteration": 4.8422,
+      "first_statics_grade": null
+    }
+  }
+}
