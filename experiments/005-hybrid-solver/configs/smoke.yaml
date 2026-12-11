@@ -1,0 +1,19 @@
+name: smoke
+scene: laminate
+sheet: {n: 17, side: 1.0, height: 0.8}
+stock_material: {density: 0.2, tri_ke: 0.0, tri_ka: 0.0, edge_ke: 0.0005, friction: 0.6}
+physics: {dt: 0.0033333333333333335, gravity: 9.81, damping_rate: 2.0, body_contact_stiffness: 0.0, cloth_contact_stiffness: 0.0}
+solver: {iterations: 50, cuda_graph: false}
+duration: 0.6
+check_stride: 10
+ortho: {e1: 200.0, e2: 40.0, nu12: 0.3, g12: 20.0}
+laminate: {theta_bottom_deg: 0.0, theta_top_deg: 90.0, gap: 0.0, stitch_stiffness: 1000.0}
+hybrid:
+  plan:
+    0.2: [gd, lbfgs]
+  res_tol_frac: 0.25
+  vel_tol: 0.005
+  gd_iter_cap: 200
+  lbfgs_iter_cap: 60
+  lbfgs_history: 8
+  full_classical: [gd, lbfgs]

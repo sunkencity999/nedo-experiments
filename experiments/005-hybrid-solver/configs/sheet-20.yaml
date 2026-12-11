@@ -1,0 +1,18 @@
+name: sheet-20
+scene: sheet
+sheet: {n: 65, side: 1.0, height: 0.8}
+stock_material: {density: 0.2, tri_ke: 0.0, tri_ka: 0.0, edge_ke: 0.0005, friction: 0.6}
+physics: {dt: 0.0033333333333333335, gravity: 9.81, damping_rate: 2.0, body_contact_stiffness: 0.0, cloth_contact_stiffness: 1000.0}
+solver: {iterations: 5, cuda_graph: false}
+duration: 6.0
+check_stride: 30
+ortho: {e1: 800.0, e2: 40.0, nu12: 0.3, g12: 20.0, theta_ply_deg: 0.0}
+hybrid:
+  plan:
+    2.0: [gd, lbfgs]
+  res_tol_frac: 0.25
+  vel_tol: 0.005
+  gd_iter_cap: 200
+  lbfgs_iter_cap: 60
+  lbfgs_history: 8
+  full_classical: [gd]
