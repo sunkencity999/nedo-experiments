@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeDO Zero-Shot Evaluation for Composite Structures — Findings</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b24; --panel2:#1c2330;
+    --fg:#e6e9ef; --dim:#9aa4b2; --accent:#4fc3f7; --accent2:#ffb74d;
+    --good:#66bb6a; --warn:#ffb74d; --bad:#ef5350;
+    --border:#2a3344; --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+  .slide{
+    width:1280px;height:720px;margin:24px auto;padding:48px 64px;
+    background:linear-gradient(180deg,var(--panel) 0%,var(--bg) 100%);
+    border:1px solid var(--border);border-radius:10px;
+    display:flex;flex-direction:column;position:relative;overflow:hidden;
+  }
+  .slide .slideno{position:absolute;bottom:14px;right:22px;color:var(--dim);font-size:13px}
+  .slide .footer{position:absolute;bottom:14px;left:22px;color:var(--dim);font-size:12px}
+  h1{font-size:44px;font-weight:700;line-height:1.15;margin-bottom:12px}
+  h2{font-size:30px;font-weight:650;color:var(--accent);margin-bottom:18px;
+     border-bottom:1px solid var(--border);padding-bottom:10px}
+  h3{font-size:19px;font-weight:600;color:var(--accent2);margin:10px 0 6px}
+  p,li{font-size:17px;line-height:1.45;color:var(--fg)}
+  li{margin-bottom:7px}
+  ul,ol{margin-left:24px;margin-top:6px}
+  .dim{color:var(--dim)} .good{color:var(--good)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  .small{font-size:14px} .tiny{font-size:12.5px}
+  code{font-family:var(--mono);font-size:0.9em;background:var(--panel2);
+       padding:1px 5px;border-radius:4px;color:#aed9ff}
+  .cols{display:flex;gap:28px;flex:1;min-height:0}
+  .col{flex:1;min-width:0;display:flex;flex-direction:column}
+  .fig{display:flex;flex-direction:column;align-items:center;justify-content:center;
+       flex:1;min-height:0}
+  .fig img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;
+           background:#fff;padding:4px}
+  .fig .cap{font-size:12.5px;color:var(--dim);margin-top:6px;text-align:center}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+  th,td{border:1px solid var(--border);padding:5px 9px;text-align:left}
+  th{background:var(--panel2);color:var(--accent);font-weight:600}
+  td{color:var(--fg)}
+  .verdict{margin-top:auto;padding:10px 16px;border-left:4px solid var(--accent);
+           background:var(--panel2);border-radius:0 6px 6px 0;font-size:16px}
+  .verdict.ok{border-left-color:var(--good)}
+  .verdict.mixed{border-left-color:var(--warn)}
+  .kpi{display:flex;gap:18px;margin:14px 0}
+  .kpi .box{flex:1;background:var(--panel2);border:1px solid var(--border);
+            border-radius:8px;padding:14px 16px;text-align:center}
+  .kpi .num{font-size:30px;font-weight:700;color:var(--accent)}
+  .kpi .lbl{font-size:13px;color:var(--dim);margin-top:4px}
+  .titleslide{justify-content:center;align-items:flex-start}
+  .titleslide .sub{font-size:22px;color:var(--dim);margin-top:10px}
+  .titleslide .meta{margin-top:40px;font-size:15px;color:var(--dim);line-height:1.7}
+  .tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;
+       font-weight:600;margin-right:8px}
+  .tag.pass{background:rgba(102,187,106,.15);color:var(--good);border:1px solid var(--good)}
+  .tag.mixed{background:rgba(255,183,77,.15);color:var(--warn);border:1px solid var(--warn)}
+  .tag.neg{background:rgba(239,83,80,.12);color:var(--bad);border:1px solid var(--bad)}
+
+  @media screen{
+    body.present .slide{display:none}
+    body.present .slide.active{display:flex;position:fixed;top:50%;left:50%;
+      transform:translate(-50%,-50%) scale(var(--scale,1));margin:0}
+    #hud{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);
+         color:var(--dim);font-size:12px;z-index:10;display:none}
+    body.present #hud{display:block}
+  }
+  @page{size:1280px 720px;margin:0}
+  @media print{
+    html,body{background:var(--bg)}
+    body.present .slide{display:flex;position:static;transform:none}
+    .slide{margin:0;border:none;border-radius:0;page-break-after:always;
+           break-inside:avoid}
+    #hud{display:none!important}
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+</head>
+<body>
+<div id="hud">← → navigate · Home/End · P toggles scroll mode</div>
+
+<!-- 1 · TITLE -->
+<section class="slide titleslide">
+  <div style="color:var(--accent);font-size:16px;letter-spacing:2px;font-weight:600">TECHNICAL EVALUATION</div>
+  <h1>Neural Deformable Optimizer (NeDO)<br>for Composite Membrane Structures</h1>
+  <div class="sub">Zero-shot evaluation of NVIDIA's learned cloth/deformable solver on<br>orthotropic plies, bonded laminates, and statics-grade equilibrium</div>
+  <div class="meta">
+    Christopher Bradford &nbsp;·&nbsp; December 2026<br>
+    Six experiments · RTX 5090 (local) · pretrained checkpoint <code>2026-12-05.pt</code> · no retraining<br>
+    Upstream: <span class="dim">github.com/zhojyu/nedo · Zhou et al., "NeDO: Neural Deformable Optimizer"</span>
+  </div>
+  <div class="footer">nedo-experiments · all numbers traceable to experiments/00X/REPORT.md</div>
+  <div class="slideno">1</div>
+</section>
+
+<!-- 2 · WHY -->
+<section class="slide">
+  <h2>Why look at learned solvers for composite workflows?</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>The context</h3>
+      <ul>
+        <li>Aerostructure composite work leans on implicit FEM for membrane/shell statics and drape — robust, but iteration cost scales badly for interactive use (layup exploration, draping studies, design-loop preview).</li>
+        <li>NeDO replaces the inner optimizer of an implicit time-stepper with a <b>learned preconditioner</b> over mesh-graph gradients: ~0.2–0.33 ms per solver iteration on commodity GPU, real-time cloth at production quality.</li>
+        <li>Key published claim: it generalizes to <b>energy types unseen in training</b> (trained on cloth membranes, works on volumetric FEM).</li>
+      </ul>
+      <h3>The question we actually tested</h3>
+      <p>If the learned optimizer is genuinely energy-agnostic, it should accept <b>composite material models</b> — orthotropic plies, bonded laminate stacks — with zero retraining. Where does that hold, where does it break, and can the gaps be closed classically?</p>
+    </div>
+    <div class="col">
+      <h3>What this is — and isn't</h3>
+      <ul>
+        <li><b>Is:</b> an operating-envelope map for a pretrained research solver on composite-flavored membrane problems, with controlled failure analysis.</li>
+        <li><b>Is:</b> a working hybrid recipe that produces <b>certified static equilibria cheaper than the learned solver alone</b>.</li>
+        <li><b>Isn't:</b> a validated structural analysis tool, a Nastran replacement, or anything certification-adjacent. fp32 cloth-scale membranes, 1 m sheets, thickness-integrated N/m units.</li>
+      </ul>
+      <div class="verdict">Framing: cheap, fast <i>preview-grade</i> membrane statics/drape — where a learned solver might slot into a composites workflow and exactly where you'd stop trusting it.</div>
+    </div>
+  </div>
+  <div class="slideno">2</div>
+</section>
+
+<!-- 3 · METHOD -->
+<section class="slide">
+  <h2>Method — zero-shot evaluation protocol</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Fixed across all experiments</h3>
+      <ul>
+        <li><b>Checkpoint:</b> <code>2026-12-05.pt</code> as shipped in-repo. <b>No retraining, no fine-tuning</b> — every result is zero-shot.</li>
+        <li><b>Hardware:</b> single RTX 5090 (32 GB, sm_120), local workstation. GPU was <i>shared</i> with a ~27 GB LLM co-tenant throughout — reported ms/iter are upper bounds.</li>
+        <li><b>Stack:</b> PyTorch 2.15 + NVIDIA Warp 1.18; energies are pluggable analytic-gradient Warp kernels (repo's own extension pattern).</li>
+        <li><b>Scene family:</b> 1 m sheet, 65×65 grid (4,225 verts/ply), corner-pinned gravity drape, dt = 1/300 s; paper inference config (5 solver it/step, CUDA graphs) unless noted.</li>
+      </ul>
+      <h3>Baselines &amp; instrumentation</h3>
+      <ul>
+        <li>Classical baseline: gradient descent + backtracking line search on the <i>same</i> incremental potential (repo ships no Newton).</li>
+        <li>Frozen-step convergence probes (60 iterations from identical state), energy bookkeeping per term, inter-ply gap tracking, residual certification.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>The experiment arc</h3>
+      <table class="small">
+        <tr><th>#</th><th>Question</th><th>Verdict</th></tr>
+        <tr><td>000</td><td>Does the published benchmark reproduce locally?</td><td><span class="tag pass">yes</span></td></tr>
+        <tr><td>001</td><td>Unseen orthotropic ply energy, zero-shot?</td><td><span class="tag pass">yes</span></td></tr>
+        <tr><td>002</td><td>Where is the anisotropy cliff?</td><td><span class="tag mixed">mapped</span></td></tr>
+        <tr><td>003</td><td>Bonded [0/90] laminate: physics &amp; numerics?</td><td><span class="tag mixed">split</span></td></tr>
+        <tr><td>004</td><td>Who injects the delamination? Can bending fix it?</td><td><span class="tag pass">proven</span></td></tr>
+        <tr><td>005</td><td>Hybrid learned + classical polish → certified statics?</td><td><span class="tag pass">yes, 0.25×</span></td></tr>
+      </table>
+      <p class="small dim" style="margin-top:8px">Each experiment's full protocol, raw tables, caveats, and repro commands live in its <code>REPORT.md</code>; every number on these slides traces to one of them.</p>
+    </div>
+  </div>
+  <div class="slideno">3</div>
+</section>
+
+<!-- 4 · 000 -->
+<section class="slide">
+  <h2>000 · Baseline reproduces — and the generalization claim is real</h2>
+  <div class="cols">
+    <div class="col" style="flex:1.2">
+      <h3>Paper headline scene (two-layers, 23k verts)</h3>
+      <table>
+        <tr><th>Metric</th><th>This run (5090, shared)</th><th>Paper (4090)</th></tr>
+        <tr><td>ms / solver iteration</td><td><b>0.328</b></td><td>0.37</td></tr>
+        <tr><td>Equivalent 60 Hz FPS</td><td><b>122</b></td><td>65</td></tr>
+        <tr><td>bad-edge fraction</td><td>0.0</td><td>—</td></tr>
+      </table>
+      <p class="small">13.5 s of simulated two-layer garment in 12.6 s wall — faster than real time including JIT warmup, on a GPU sharing 27 GB with an LLM.</p>
+      <h3>The result that motivated everything else</h3>
+      <p><code>teapot-flat</code>: recover a volumetric <b>tet-mesh</b> teapot from a flattened plane — an energy type <b>never seen in training</b>. Final residual <b>6.1×10⁻⁸</b>, rest shape fully recovered.</p>
+      <div class="verdict ok">Zero-shot descent of unseen energies reproduces locally → worth probing with composite energies.</div>
+    </div>
+    <div class="col" style="flex:0.9">
+      <div class="fig">
+        <img src="assets/000_two_layers_frame.png" alt="two-layers rollout frame">
+        <div class="cap">Reproduced two-layers rollout (local render, frame from rollout.mp4) — correct layered drape, no interpenetration.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slideno">4</div>
+</section>
+<!-- 5 · 001 -->
+<section class="slide">
+  <h2>001 · Zero-shot orthotropic ply — the physics comes out right</h2>
+  <div class="cols">
+    <div class="col">
+      <ul class="small" style="font-size:15.5px">
+        <li>New energy: orthotropic St.Venant–Kirchhoff membrane (fiber-direction-dependent stiffness, plane-stress CLT constants), analytic Warp gradients, validated against central differences.</li>
+        <li>The pretrained optimizer <b>only sees the gradient</b> — nothing else changed.</li>
+        <li>All rollouts stable to quasi-static rest through <b>20:1 anisotropy</b>; zero bad edges.</li>
+      </ul>
+      <table class="small">
+        <tr><th>case</th><th>edge-sag ratio ∥fiber/⊥</th><th>diag ratio</th></tr>
+        <tr><td>isotropic control</td><td>1.000 ✓</td><td>1.007</td></tr>
+        <tr><td>ply 0°, E1/E2 = 5:1</td><td><b>0.636</b> (stiff along fiber)</td><td>1.004</td></tr>
+        <tr><td>ply 45°</td><td>1.000 (edges symmetric)</td><td><b>1.348</b></td></tr>
+        <tr><td>ply 0°, 20:1</td><td><b>0.425</b></td><td>1.002</td></tr>
+      </table>
+      <p class="small">Rotating the ply 45° rotates the sag ellipse exactly 45° — fiber angle alone reshapes the drape, same solver, same checkpoint.</p>
+      <p class="small">Convergence probe: learned optimizer beats GD + line search on <b>all four</b> unseen energies (188× vs 8× residual reduction, isotropic; 15–25× vs 4–10×, orthotropic).</p>
+      <div class="verdict ok">Zero-shot composite-ply membranes work: stable, physically correct anisotropic drape, out-converges the classical first-order baseline.</div>
+    </div>
+    <div class="col">
+      <div class="fig" style="flex:1.3">
+        <img src="assets/001_sag_profiles.png" alt="sag profiles">
+        <div class="cap">Sag profiles along fiber vs transverse directions per case.</div>
+      </div>
+      <div class="fig" style="flex:1">
+        <img src="assets/001_convergence.png" alt="convergence probe">
+        <div class="cap">Frozen-step probe: NeDO (solid) vs GD+LS (dashed), 60 iterations.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slideno">5</div>
+</section>
+
+<!-- 6 · 001 visual -->
+<section class="slide">
+  <h2>001 · The visual: fiber angle alone reshapes the drape</h2>
+  <div class="cols">
+    <div class="col"><div class="fig"><img src="assets/001_ply0_top.png" alt="0 deg ply"><div class="cap"><b>0° ply</b> — sag ellipse aligned with the soft transverse direction (edge ratio 0.64)</div></div></div>
+    <div class="col"><div class="fig"><img src="assets/001_ply45_top.png" alt="45 deg ply"><div class="cap"><b>45° ply</b> — same material, rotated: ellipse moves onto the diagonals (diag ratio 1.35)</div></div></div>
+    <div class="col"><div class="fig"><img src="assets/001_iso_top.png" alt="iso control"><div class="cap"><b>Isotropic control</b> — symmetric sag (ratio 1.000)</div></div></div>
+  </div>
+  <p class="small dim" style="margin-top:10px">Top views, sag-colored, final frame of each 5 s rollout. One sheet, one pretrained checkpoint, one line changed: the ply angle θ.</p>
+  <div class="slideno">6</div>
+</section>
+
+<!-- 7 · 002 -->
+<section class="slide">
+  <h2>002 · Mapping the anisotropy cliff — E1/E2 swept 1:1 → 10,000:1</h2>
+  <div class="cols">
+    <div class="col">
+      <p class="small">No catastrophic blow-up at the production setting (every rollout completes to 10⁴:1) — but three distinct <b>soft cliffs</b>:</p>
+      <ol class="small" style="font-size:15px">
+        <li><b>Advantage cliff ≈ 50–100:1.</b> Learned optimizer's per-iteration residual reduction crosses below GD+LS; above it, the learned update stalls on the stiff fiber mode (still reaches <i>lower energy</i> — it flattens soft modes preferentially).</li>
+        <li><b>Settling cliff ≈ 20–50:1</b> at 5 it/step: sheets stop reaching rest, jitter at 0.6–1.1 m/s. At 100:1 this is a <i>budget</i> problem — 50 it/step restores clean settling.</li>
+        <li><b>True divergence cliff between 100:1 and 1000:1</b>: at 1000:1 with 50 it/step the rollout goes NaN in 30 steps. Iterating the learned update amplifies there — the short budget was paradoxically acting as a safeguard.</li>
+      </ol>
+      <p class="small">Above the settling cliff, physics quietly degrades: p99 stretch 1.10 → 2.61, center sag exceeds the inextensible-geometry bound — <b>artificial compliance</b>. Bounded ≠ trustworthy.</p>
+      <div class="verdict mixed">Practical zero-shot envelope at paper settings: <b>E1/E2 ≲ 50</b>. Recoverable to ~100:1 with 10× iterations. Beyond a few hundred:1, wrong tool.</div>
+    </div>
+    <div class="col">
+      <div class="fig">
+        <img src="assets/002_cliff_plot.png" alt="cliff plot">
+        <div class="cap">Residual reduction vs stiffness ratio: learned (blue) vs GD+LS (orange); crossover ≈ 50–100:1.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slideno">7</div>
+</section>
+
+<!-- 8 · 002 fidelity -->
+<section class="slide">
+  <h2>002 · Why "it didn't crash" is not the right success metric</h2>
+  <div class="cols">
+    <div class="col"><div class="fig"><img src="assets/002_sag_vs_ratio.png" alt="sag vs ratio"><div class="cap">Drape direction stays right (sag ratio keeps falling with fiber stiffness) while absolute fidelity decays — at 10⁴:1 the under-resolved solve behaves like a far softer membrane than specified.</div></div></div>
+    <div class="col">
+      <table class="small">
+        <tr><th>E1/E2</th><th>rollout</th><th>settles?</th><th>p99 stretch</th></tr>
+        <tr><td>20:1</td><td>complete</td><td class="good">yes</td><td>1.10</td></tr>
+        <tr><td>50:1</td><td>complete</td><td class="bad">no (0.6 m/s jitter)</td><td>1.14</td></tr>
+        <tr><td>100:1</td><td>complete</td><td class="bad">no → <span class="good">yes @ 50 it</span></td><td>1.18 → 1.10</td></tr>
+        <tr><td>1000:1</td><td>complete @ 5 it</td><td class="bad">no; <b>NaN @ 50 it</b></td><td>1.59</td></tr>
+        <tr><td>10,000:1</td><td>complete</td><td class="bad">no</td><td>2.61</td></tr>
+      </table>
+      <h3>Takeaways for solver users</h3>
+      <ul class="small" style="font-size:15px">
+        <li>A bounded, plausible-looking rollout can be <b>quietly wrong</b> — strain metrics and settling checks are mandatory, not optional.</li>
+        <li>Iteration budget interacts non-monotonically with stability: more iterations fixed 100:1 and <i>destroyed</i> 1000:1.</li>
+        <li>This is envelope mapping, not failure: knowing <i>where</i> the tool stops being physics is the deliverable.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slideno">8</div>
+</section>
+
+<!-- 9 · 003 -->
+<section class="slide">
+  <h2>003 · Stitched [0/90] laminate — classical laminate physics, zero-shot</h2>
+  <div class="cols">
+    <div class="col">
+      <ul class="small" style="font-size:15px">
+        <li>Two coincident orthotropic plies, fibers crossed, glued by the repo's stitch energy repurposed as a <b>dense inter-ply cohesive bond</b> (4,225 vertex-pair springs, zero rest gap) — ~30 lines of glue code.</li>
+        <li>Single plies drape as exact mirror images (sag ratio 0.636 / 1.572).</li>
+        <li><b>Every bonded [0/90] variant lands at 0.99–1.10</b> — crossed plies cancel each other's bias: the textbook quasi-isotropic laminate result, from a cloth checkpoint that never saw a laminate.</li>
+      </ul>
+      <table class="small">
+        <tr><th>case</th><th>sag ratio</th><th>interface</th><th>issue</th></tr>
+        <tr><td>k=10 (weak bond)</td><td>1.000</td><td>2.8 mm gap</td><td>too compliant</td></tr>
+        <tr><td>k=1000, 5 it</td><td>1.070</td><td>0.46 mm ✓</td><td>never settles</td></tr>
+        <tr><td>k=1000, 50 it</td><td>1.100</td><td colspan="2" class="bad">settles… then delaminates at ~2.7 mm/s</td></tr>
+        <tr><td>k=100, 50 it</td><td>0.993</td><td>3.6 mm bounded</td><td>slow creep</td></tr>
+      </table>
+      <div class="verdict mixed">Physics ✓ (quasi-isotropy, peel stress at corners where laminate theory puts it). Numerics ✗: no config simultaneously tight, settled, <i>and</i> drift-free — a slow "numerical delamination" appears during static holds.</div>
+    </div>
+    <div class="col">
+      <div class="fig" style="flex:1.2"><img src="assets/003_money_shot.png" alt="laminate money shot"><div class="cap">Top views: single 0° / single 90° / bonded [0/90] — the crossed stack drapes symmetric.</div></div>
+      <div class="fig" style="flex:1"><img src="assets/003_bond_separation.png" alt="bond separation"><div class="cap">Inter-ply gap over time per config — k=1000@50it grows linearly during the hold.</div></div>
+    </div>
+  </div>
+  <div class="slideno">9</div>
+</section>
+
+<!-- 10 · 003 blisters -->
+<section class="slide">
+  <h2>003 · The failure signature: sub-element "blisters"</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="fig"><img src="assets/003_sepmap.png" alt="separation map"><div class="cap">Inter-ply gap map, k=1000 @ 50 it, t = 10 s: scattered 1–2-vertex blisters aligned with the mesh triangulation diagonal — an hourglass-like sub-element mode, not a physical wrinkle band.</div></div>
+    </div>
+    <div class="col">
+      <h3>Energy bookkeeping is damning</h3>
+      <p class="small">During the t = 4→10 s hold: gravity potential changes −0.03 while membrane energy rises <b>+23.0</b> and bond energy <b>+5.3</b>. Elastic energy is appearing from nowhere physical.</p>
+      <h3>The mechanism hypothesis</h3>
+      <ul class="small" style="font-size:15px">
+        <li>StVK has zero compressive stiffness; each ply's soft transverse direction is held in slight compression by the other's stiff fibers.</li>
+        <li>Near-zero bending (stock <code>edge_ke</code> 5e-4) leaves the sub-element mode almost free.</li>
+        <li>The learned update appears to <b>pump energy into this near-null-space mode</b> during quasi-static holds — while reported velocities stay at mm/s ("looks settled").</li>
+      </ul>
+      <p class="small">At this point it was a strong inference from bookkeeping, not a proof. Experiment 004 was designed to make it a controlled result.</p>
+    </div>
+  </div>
+  <div class="slideno">10</div>
+</section>
+<!-- 11 · 004 Q1 -->
+<section class="slide">
+  <h2>004 · Proven: the learned update is the delamination injector</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Controlled hold comparison</h3>
+      <p class="small">Settle 5 s with the learned optimizer → snapshot → branch 5 s holds from the <b>identical state</b>, on the <b>same incremental potential</b>:</p>
+      <table class="small">
+        <tr><th>hold branch</th><th>gap 5s → 10s</th><th>growth</th><th>Δ elastic</th></tr>
+        <tr><td>learned, 50 it (iteration-fair)</td><td>4.2 → <b class="bad">15.2 mm</b></td><td class="bad">+2.20 mm/s</td><td class="bad">+6.0</td></tr>
+        <tr><td>GD+LS, 50 it (iteration-fair)</td><td>4.2 → <b class="good">0.21 mm</b></td><td class="good">−0.001 mm/s</td><td class="good">−0.04</td></tr>
+        <tr><td>GD+LS, 15 it (wall-clock-fair)</td><td>4.2 → 0.77 mm</td><td>+0.003</td><td>+1.4</td></tr>
+        <tr><td>GD from rest, full run</td><td>≤ 0.32 mm always</td><td>+0.001</td><td>+0.10</td></tr>
+      </table>
+      <ul class="small" style="font-size:15px">
+        <li>GD doesn't just hold flat — it <b>heals</b> the blisters (4.2 → 0.2 mm). The blisters are not a minimum of the energy; they're a structure the learned update actively maintains and deepens.</li>
+        <li>Claim survives both fairness framings (iteration-fair and wall-clock-fair).</li>
+        <li><b>Honest flip side:</b> no GD branch reaches settled velocities — GD lives in a 0.3–0.6 m/s limit cycle. Zero-shot: <i>learned = quiet velocity + injection; GD = glued interface + jitter.</i> Neither is statics.</li>
+      </ul>
+      <div class="verdict ok">The optimizer-injected-delamination claim is now a controlled measurement, not an inference — and the learned/GD dichotomy directly motivates the hybrid (005).</div>
+    </div>
+    <div class="col">
+      <div class="fig"><img src="assets/004_q1_hold_compare.png" alt="hold comparison"><div class="cap">Matched holds from one settled state: gap and energy trajectories, learned vs GD-only.</div></div>
+    </div>
+  </div>
+  <div class="slideno">11</div>
+</section>
+
+<!-- 12 · 004 Q2 -->
+<section class="slide">
+  <h2>004 · Bending stiffness prices the blister out — with a trap in the middle</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="fig"><img src="assets/004_q2_bending_sweep.png" alt="bending sweep"><div class="cap">edge_ke swept over 4 decades at bond k=1000: gap growth rate, max gap, sag ratio.</div></div>
+    </div>
+    <div class="col">
+      <table class="small">
+        <tr><th>edge_ke</th><th>×stock</th><th>max gap</th><th>verdict</th></tr>
+        <tr><td>5e-4</td><td>stock</td><td class="bad">14.8 mm</td><td>delaminates (003 reproduced)</td></tr>
+        <tr><td>5e-3</td><td>10×</td><td>0.8 mm</td><td>bounded, marginal</td></tr>
+        <tr><td>1.6e-2</td><td>32×</td><td class="bad">7.2 mm</td><td><b>delaminates again</b></td></tr>
+        <tr><td>1.6e-1</td><td>320×</td><td class="good">0.55 mm</td><td>clean · sag ratio 1.000</td></tr>
+        <tr><td>5e-1</td><td>1000×</td><td class="good">0.42 mm</td><td>cleanest</td></tr>
+      </table>
+      <ul class="small" style="font-size:15px">
+        <li><b>Operating point exists:</b> edge_ke ≥ 0.16 (≥ 320× stock) kills injection robustly, with <i>zero</i> cost to drape fidelity (center sag unchanged), speed, or stability. Flexural length ~5 cm ≪ 1 m sheet.</li>
+        <li><b>Suppression is non-monotonic:</b> the 10–32× band is marginal — injection switches on/off with execution-order noise (CUDA-graph vs host path). "Raise bending a little" is NOT safe; raise it a lot.</li>
+        <li>This repeals 003's impossibility: stiff bond k=1000 becomes simultaneously tight, settled, and drift-free — via one material parameter.</li>
+      </ul>
+      <div class="verdict ok">A usable zero-shot operating point for bonded laminates — but it's a numerics crutch (edge_ke chosen for stability, not calibrated to a physical laminate).</div>
+    </div>
+  </div>
+  <div class="slideno">12</div>
+</section>
+
+<!-- 13 · 004 visual -->
+<section class="slide">
+  <h2>004 · Blister field, seen directly</h2>
+  <div class="cols">
+    <div class="col"><div class="fig"><img src="assets/004_blister3d_stock.png" alt="blister 3D stock bending"><div class="cap"><b>Stock bending</b>, k=1000, t = 10 s — top ply displaced 20× its true gap, colored by gap: the triangulation-aligned blister field at its worst (14.8 mm max).</div></div></div>
+    <div class="col"><div class="fig"><img src="assets/004_blister3d_stiff.png" alt="blister 3D stiff bending"><div class="cap"><b>Same config, edge_ke = 0.5</b> (1000× stock) — plies indistinguishable at the same 20× exaggeration. Max gap 0.42 mm, sag ratio 0.999.</div></div></div>
+  </div>
+  <p class="small dim" style="margin-top:8px">Same mesh, same bond, same checkpoint, same hold duration. One scalar changed.</p>
+  <div class="slideno">13</div>
+</section>
+
+<!-- 14 · 005 headline -->
+<section class="slide">
+  <h2>005 · Hybrid solver: learned transient + quasi-static L-BFGS polish</h2>
+  <div class="kpi">
+    <div class="box"><div class="num">0.25×</div><div class="lbl">wall-clock vs learned-only<br>(9.5 s vs 37.4 s for a 10 s hold)</div></div>
+    <div class="box"><div class="num">0.19 mm</div><div class="lbl">max inter-ply gap<br>(mean 2.6 µm; bar was &lt; 1 mm)</div></div>
+    <div class="box"><div class="num">exact</div><div class="lbl">fp32 fixed point — displacement ≡ 0,<br>elastic energy constant</div></div>
+    <div class="box"><div class="num">1.06e-4 N</div><div class="lbl">static residual (RMS), at the<br>fp32 certification floor</div></div>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <h3>The recipe</h3>
+      <ol class="small" style="font-size:15px">
+        <li><b>Phase 1:</b> pretrained learned optimizer forms the drape (fast transient, ~2 s sim time).</li>
+        <li><b>Phase 2:</b> zero the momentum, then L-BFGS on the <i>static</i> energy — each step becomes a proximal-point iteration whose fixed point is true equilibrium.</li>
+        <li>From the 2 s learned state: <b>1 total inner iteration</b> needed — the warm start was already within tolerance once momentum dropped. Then each held step costs one gradient check (0.75 ms).</li>
+      </ol>
+      <p class="small">Meets 004's full success criterion on the worst-case laminate (k=1000, <b>stock</b> bending) — injection fixed with <b>no bending crutch, no retraining</b>.</p>
+    </div>
+    <div class="col">
+      <h3>Why it's cheaper than learned-only</h3>
+      <p class="small">Learned iterations: 0.25 ms but plateau far from equilibrium (150,000 iterations over the hold, still 2.17 N residual — ×18,700 tolerance). Classical iterations: 10× dearer but actually converge (1–1,577 total from a good warm start). The hybrid buys convergence with the few expensive iterations and speed with the cheap ones.</p>
+      <div class="verdict ok">Certified static equilibrium at interactive cost — the learned solver does what it's good at (transient), the classical method does what it's good at (convergence).</div>
+    </div>
+  </div>
+  <div class="slideno">14</div>
+</section>
+
+<!-- 15 · 005 money plot -->
+<section class="slide">
+  <h2>005 · The money plot</h2>
+  <div class="fig" style="flex:1">
+    <img src="assets/005_money_convergence.png" alt="money convergence plot">
+    <div class="cap">k=1000 / stock-bending laminate, 10 s hold: static residual, inter-ply gap, and elastic energy per branch. Pure learned (red) stays 4 orders of magnitude off statics while velocity claims "settled"; hybrid quasi-static L-BFGS (green) reaches an exact fp32 fixed point at 0.25× the wall-clock.</div>
+  </div>
+  <div class="slideno">15</div>
+</section>
+
+<!-- 16 · 005 nuance -->
+<section class="slide">
+  <h2>005 · Polish semantics matter — and where the hybrid doesn't help</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Three polishers, three outcomes</h3>
+      <table class="small">
+        <tr><th>polisher</th><th>interface</th><th>velocity</th><th>cost vs learned</th></tr>
+        <tr><td><b>quasi-static L-BFGS</b></td><td class="good">0.19 mm</td><td class="good">0 (fixed point)</td><td class="good">0.25×</td></tr>
+        <tr><td>dynamic L-BFGS</td><td class="good">0.18 mm</td><td class="bad">0.1–0.24 m/s limit cycle</td><td>~2.5×</td></tr>
+        <tr><td>GD (any flavor)</td><td>ok</td><td class="bad">&gt; 1 m/s</td><td class="bad">~9×, caps out</td></tr>
+      </table>
+      <ul class="small" style="font-size:15px">
+        <li>Dynamic polish glues the interface but the per-step inertial re-seed sustains a velocity limit cycle <b>no inner tolerance kills</b> — right mode only if you need ongoing dynamics.</li>
+        <li><b>GD is not a viable polisher.</b> The polisher quality gap is decisive, not cosmetic.</li>
+        <li>Switch rule: statics endpoint → switch to quasi-static <i>early</i> (once drape forms); ongoing dynamics → switch late, L-BFGS.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Honest negatives from the sheet scenes</h3>
+      <ul class="small" style="font-size:15px">
+        <li><b>In-distribution, the hybrid hurts.</b> On the isotropic sheet the pretrained optimizer alone is already statics-certified (residual 1% of load, 3.1 s); bolting on polish <i>injects</i> the limit cycle. Same at 20:1.</li>
+        <li><b>100:1 anisotropy stays expensive.</b> Hybrid gets the best residual but hits its iteration cap every step (176 s vs 26 s) — the stiff direction is as hard for first-order classical methods as for the learned one.</li>
+      </ul>
+      <div class="fig" style="flex:1"><img src="assets/005_switch_sensitivity.png" alt="switch sensitivity"><div class="cap">Switch-time sweep: qs polish — earlier is strictly cheaper; dynamic polish — later is cheaper, quality identical.</div></div>
+    </div>
+  </div>
+  <div class="slideno">16</div>
+</section>
+<!-- 17 · lessons -->
+<section class="slide">
+  <h2>Three cross-cutting lessons</h2>
+  <div class="cols">
+    <div class="col">
+      <h3 style="color:var(--bad)">1 · Velocity is a liar</h3>
+      <p class="small">Repeatedly, max |v| of a few mm/s coexisted with a static residual <b>thousands of times</b> the per-vertex load, growing blisters, and climbing elastic energy. The floor-probe cautionary tale: a dead polish <i>masqueraded</i> as settled (v → 1.6 mm/s) while blisters regrew underneath.</p>
+      <p class="small"><b>Certify with force residual + interface gap, never velocity alone.</b></p>
+    </div>
+    <div class="col">
+      <h3 style="color:var(--warn)">2 · fp32 has a certification floor</h3>
+      <p class="small">fp32 energy accumulation blinds line searches below ~1 ulp of the total energy; measured floor ≈ <b>20% of per-vertex gravity load</b> on this mesh — for <i>any</i> method, learned or classical. "Statics-grade" claims below that are unverifiable in this pipeline.</p>
+      <p class="small"><b>Engineering statics (≪1% load) needs fp64 accumulation or a Newton tail.</b> Now quantified, not assumed.</p>
+    </div>
+    <div class="col">
+      <h3 style="color:var(--good)">3 · Hybridize by comparative advantage</h3>
+      <p class="small">The learned optimizer is a superb <b>transient engine</b> (0.25 ms/iter, forms the drape in seconds) and a poor <b>statics engine</b> (plateaus, injects energy into near-null-space modes). Classical methods are the reverse. The 0.25× hybrid result comes entirely from assigning each phase to the method that wins it.</p>
+      <p class="small"><b>And know the envelope:</b> in-distribution, the learned solver alone is already statics-grade — don't polish what isn't broken.</p>
+    </div>
+  </div>
+  <div class="slideno">17</div>
+</section>
+
+<!-- 18 · limitations -->
+<section class="slide">
+  <h2>Limitations &amp; honest negatives</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Scope limits</h3>
+      <ul class="small" style="font-size:15px">
+        <li>One scene family (corner-pinned 1 m drape), one mesh resolution (65×65), one checkpoint. Cliff locations may shift with mesh size and scenario.</li>
+        <li>Cloth-scale thickness-integrated units (N/m), not real CFRP magnitudes; ratios are CFRP-<i>like</i>. Extreme ratios (≥300:1) probe conditioning, not realistic layups.</li>
+        <li>Coincident plies: no stack height → no B-matrix bending–extension coupling; bending is the stock isotropic hinge, not a laminate D-matrix.</li>
+        <li>Shared GPU throughout (~27 GB LLM co-tenant): all ms/iter are upper bounds; wall-clocks are host-path (no CUDA graph) for branch fairness.</li>
+        <li>Learned-rollout nondeterminism: identical configs gave 6.7–18.4 mm final blister gaps. Conclusions rest on order-of-magnitude contrasts, not single-rollout digits.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Things that did not work</h3>
+      <ul class="small" style="font-size:15px">
+        <li><b>GD as a polisher</b> — caps out at 200 it/step, leaves &gt;1 m/s jitter, ~3× L-BFGS cost. Not viable.</li>
+        <li><b>Hybrid on easy scenes</b> — actively worse than learned-only in-distribution (injects a velocity limit cycle).</li>
+        <li><b>Hybrid at 100:1 anisotropy</b> — best residual but 6.8× the cost; the stiff mode defeats first-order methods generally.</li>
+        <li><b>"Raise bending a little"</b> — the 10–32× band is marginal-stability territory where injection toggles with execution-order noise.</li>
+        <li><b>res_tol at 5% of load</b> — unreachable in fp32; we report honestly at 25%, just above the measured floor.</li>
+      </ul>
+      <div class="verdict mixed">These negatives are the envelope map — they tell you exactly when to reach for a different tool.</div>
+    </div>
+  </div>
+  <div class="slideno">18</div>
+</section>
+
+<!-- 19 · next steps -->
+<section class="slide">
+  <h2>Recommended next steps</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Experiment 006 (scoped, cheap)</h3>
+      <ul class="small" style="font-size:15.5px">
+        <li><b>Graph-captured phase 1:</b> run the learned transient on the CUDA-graph path (measured ~5× faster per iteration) and switch to quasi-static L-BFGS at the velocity knee. Projection: <b>~4–5 s wall-clock for a certified 10 s statics hold</b> on the laminate.</li>
+        <li><b>fp64 certificate:</b> re-accumulate energy/gradient in fp64 <i>at the final fixed point only</i> — report a true statics residual and measure how far below the fp32 floor the solution actually sits. Cheap (one evaluation), removes the biggest asterisk.</li>
+      </ul>
+      <h3>The real fix (bigger lift)</h3>
+      <p class="small"><b>Fine-tune/retrain with composite energies in the training distribution</b> (orthotropic membrane + stitch bonds + stiff bending). The in-distribution evidence says what the ceiling looks like: statics residual at 1% of load, certified settled, in 3 s — no polish needed. Training cost is modest (paper: &lt;1 h on a 4090).</p>
+    </div>
+    <div class="col">
+      <h3>If this were taken further toward engineering use</h3>
+      <ul class="small" style="font-size:15.5px">
+        <li>Mesh-resolution scaling of the cliffs (does the advantage crossover track element conditioning or global ratio?).</li>
+        <li>Real ply stack height + anisotropic bending → B/D-matrix coupling physics.</li>
+        <li>Newton tail on the stiff mode (the repo ships no Newton; that's the gap between "fp32 floor" and real certification).</li>
+        <li>Validation against a reference FEM (e.g. shell elements in a commercial code) on matched drape cases.</li>
+      </ul>
+      <div class="verdict">Position: a learned solver is credible today as a <b>preview-grade drape/statics engine inside its envelope</b>, with a cheap classical certificate stapled on. It is not — and does not need to pretend to be — an analysis tool.</div>
+    </div>
+  </div>
+  <div class="slideno">19</div>
+</section>
+
+<!-- 20 · summary -->
+<section class="slide">
+  <h2>Summary</h2>
+  <table>
+    <tr><th>#</th><th>Finding</th><th>Key number</th></tr>
+    <tr><td>000</td><td>Published benchmark reproduces locally; unseen-energy generalization is real</td><td>0.328 ms/iter · residual 6.1e-8</td></tr>
+    <tr><td>001</td><td>Zero-shot orthotropic ply: stable, physically correct anisotropic drape</td><td>sag ratio 0.64 @5:1 / 0.42 @20:1</td></tr>
+    <tr><td>002</td><td>Operating envelope mapped; three soft cliffs, one hard one</td><td>envelope E1/E2 ≲ 50; NaN cliff 100–1000:1</td></tr>
+    <tr><td>003</td><td>[0/90] laminate drapes quasi-isotropically; numerical delamination found</td><td>sag ratio 0.99–1.10 · drift 2.7 mm/s</td></tr>
+    <tr><td>004</td><td>Learned update proven as injector (controls); bending suppresses it</td><td>learned +2.2 mm/s vs GD −0.001 · ≥320× stock</td></tr>
+    <tr><td>005</td><td>Hybrid learned + qs-L-BFGS: certified statics, cheaper than learned alone</td><td><b>0.25× cost · gap 0.19 mm · exact fixed point</b></td></tr>
+  </table>
+  <div class="cols" style="flex:0 0 auto;margin-top:14px">
+    <div class="col">
+      <p class="small dim">Everything zero-shot from one pretrained checkpoint · single RTX 5090 · six experiments, each with full report, raw metrics, and repro scripts in the repo.</p>
+    </div>
+  </div>
+  <div class="verdict ok" style="margin-top:auto">One-sentence takeaway: <b>a pretrained neural optimizer handles composite membrane physics it was never trained on, breaks in ways that are mappable and controllable, and — paired with a 30-line classical polish — delivers certified static equilibria at a quarter of its own cost.</b></div>
+  <div class="footer">Christopher Bradford · nedo-experiments · Dec 2026</div>
+  <div class="slideno">20</div>
+</section>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  function fit(){const s=Math.min(innerWidth/1320,innerHeight/770,1);
+    document.documentElement.style.setProperty('--scale',s)}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    location.hash='#'+(i+1)}
+  function present(on){document.body.classList.toggle('present',on);if(on){fit();show(i)}}
+  addEventListener('keydown',e=>{
+    if(e.key==='p'||e.key==='P'){present(!document.body.classList.contains('present'));return}
+    if(!document.body.classList.contains('present'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(i+1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);
+    else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  });
+  addEventListener('resize',fit);
+  const h=parseInt((location.hash||'').slice(1));if(h>=1&&h<=slides.length)i=h-1;
+  if(!matchMedia('print').matches){present(true)}
+  matchMedia('print').addEventListener('change',m=>{if(m.matches)document.body.classList.remove('present')});
+  addEventListener('beforeprint',()=>document.body.classList.remove('present'));
+  addEventListener('afterprint',()=>present(true));
+})();
+</script>
+</body>
+</html>
