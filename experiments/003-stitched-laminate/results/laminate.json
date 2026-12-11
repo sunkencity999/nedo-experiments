@@ -1,0 +1,122 @@
+{
+  "single-0deg": {
+    "center_sag": 0.2274664044380188,
+    "x_edge_midpoint_sag": 0.12181782722473145,
+    "z_edge_midpoint_sag": 0.19145512580871582,
+    "edge_sag_ratio_x_over_z": 0.6362735033035278,
+    "diag_ij_quarter_sag": 0.16970562934875488,
+    "diag_cross_quarter_sag": 0.16896265745162964,
+    "diag_sag_ratio": 1.0043972730636597,
+    "final_max_velocity": 0.0023458427749574184,
+    "edge_p99_final": 1.1083574295043945,
+    "bad_edge_fraction_max": 0.0
+  },
+  "single-90deg": {
+    "center_sag": 0.22747111320495605,
+    "x_edge_midpoint_sag": 0.19145870208740234,
+    "z_edge_midpoint_sag": 0.12181323766708374,
+    "edge_sag_ratio_x_over_z": 1.571739673614502,
+    "diag_ij_quarter_sag": 0.16974633932113647,
+    "diag_cross_quarter_sag": 0.16896504163742065,
+    "diag_sag_ratio": 1.0046240091323853,
+    "final_max_velocity": 0.004886767826974392,
+    "edge_p99_final": 1.1082645654678345,
+    "bad_edge_fraction_max": 0.0
+  },
+  "laminate-0-90/bottom(0deg)": {
+    "center_sag": 0.32928895950317383,
+    "x_edge_midpoint_sag": 0.217512309551239,
+    "z_edge_midpoint_sag": 0.20338588953018188,
+    "edge_sag_ratio_x_over_z": 1.0694562196731567,
+    "diag_ij_quarter_sag": 0.23185253143310547,
+    "diag_cross_quarter_sag": 0.23512625694274902,
+    "diag_sag_ratio": 0.9860767126083374,
+    "final_max_velocity": 0.402739018201828,
+    "edge_p99_final": 1.1818801164627075,
+    "bad_edge_fraction_max": 0.0,
+    "ply_separation_final_max_mm": 0.46407265472225845,
+    "ply_separation_final_mean_mm": 0.011214121514058206,
+    "ply_separation_peak_mm": 0.8521488052792847
+  },
+  "laminate-0-90/top(90deg)": {
+    "center_sag": 0.3292805850505829,
+    "x_edge_midpoint_sag": 0.21751970052719116,
+    "z_edge_midpoint_sag": 0.20339339971542358,
+    "edge_sag_ratio_x_over_z": 1.0694531202316284,
+    "diag_ij_quarter_sag": 0.2318541407585144,
+    "diag_cross_quarter_sag": 0.23512548208236694,
+    "diag_sag_ratio": 0.9860868453979492
+  },
+  "laminate-k100/bottom(0deg)": {
+    "center_sag": 0.21314257383346558,
+    "x_edge_midpoint_sag": 0.14649128913879395,
+    "z_edge_midpoint_sag": 0.14860016107559204,
+    "edge_sag_ratio_x_over_z": 0.9858084321022034,
+    "diag_ij_quarter_sag": 0.159268319606781,
+    "diag_cross_quarter_sag": 0.15952926874160767,
+    "diag_sag_ratio": 0.998364269733429,
+    "final_max_velocity": 0.4493878185749054,
+    "edge_p99_final": 1.083207130432129,
+    "bad_edge_fraction_max": 0.0,
+    "ply_separation_final_max_mm": 1.1396612972021103,
+    "ply_separation_final_mean_mm": 0.021588746676570736,
+    "ply_separation_peak_mm": 2.1592993289232254
+  },
+  "laminate-k100/top(90deg)": {
+    "center_sag": 0.2131422758102417,
+    "x_edge_midpoint_sag": 0.14649003744125366,
+    "z_edge_midpoint_sag": 0.14859312772750854,
+    "edge_sag_ratio_x_over_z": 0.9858466386795044,
+    "diag_ij_quarter_sag": 0.1592680811882019,
+    "diag_cross_quarter_sag": 0.1595284342765808,
+    "diag_sag_ratio": 0.998367965221405
+  },
+  "laminate-weak-bond/bottom(0deg)": {
+    "center_sag": 0.213739812374115,
+    "x_edge_midpoint_sag": 0.14401495456695557,
+    "z_edge_midpoint_sag": 0.14401787519454956,
+    "edge_sag_ratio_x_over_z": 0.9999797344207764,
+    "diag_ij_quarter_sag": 0.1611354947090149,
+    "diag_cross_quarter_sag": 0.1593068242073059,
+    "diag_sag_ratio": 1.0114789009094238,
+    "final_max_velocity": 0.0018770352471619844,
+    "edge_p99_final": 1.081900715827942,
+    "bad_edge_fraction_max": 0.0,
+    "ply_separation_final_max_mm": 2.8065957594662905,
+    "ply_separation_final_mean_mm": 0.15545439964625984,
+    "ply_separation_peak_mm": 4.231726285070181
+  },
+  "laminate-weak-bond/top(90deg)": {
+    "center_sag": 0.213739812374115,
+    "x_edge_midpoint_sag": 0.14402711391448975,
+    "z_edge_midpoint_sag": 0.14400607347488403,
+    "edge_sag_ratio_x_over_z": 1.0001461505889893,
+    "diag_ij_quarter_sag": 0.16113537549972534,
+    "diag_cross_quarter_sag": 0.15930676460266113,
+    "diag_sag_ratio": 1.0114785432815552
+  },
+  "laminate-it50/bottom(0deg)": {
+    "center_sag": 0.2185104489326477,
+    "x_edge_midpoint_sag": 0.16216415166854858,
+    "z_edge_midpoint_sag": 0.14745914936065674,
+    "edge_sag_ratio_x_over_z": 1.0997225046157837,
+    "diag_ij_quarter_sag": 0.1661233901977539,
+    "diag_cross_quarter_sag": 0.16469496488571167,
+    "diag_sag_ratio": 1.0086731910705566,
+    "final_max_velocity": 0.0027698352932929993,
+    "edge_p99_final": 1.2624096870422363,
+    "bad_edge_fraction_max": 0.0,
+    "ply_separation_final_max_mm": 3.6802522372454405,
+    "ply_separation_final_mean_mm": 0.042202362237730995,
+    "ply_separation_peak_mm": 3.6802522372454405
+  },
+  "laminate-it50/top(90deg)": {
+    "center_sag": 0.2185104489326477,
+    "x_edge_midpoint_sag": 0.16188138723373413,
+    "z_edge_midpoint_sag": 0.14749425649642944,
+    "edge_sag_ratio_x_over_z": 1.097543716430664,
+    "diag_ij_quarter_sag": 0.1661192774772644,
+    "diag_cross_quarter_sag": 0.16469496488571167,
+    "diag_sag_ratio": 1.008648157119751
+  }
+}

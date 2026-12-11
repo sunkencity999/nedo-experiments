@@ -1,0 +1,15 @@
+{
+  "case": "laminate-it50",
+  "weights": "/home/sunkencity999/builds/nedo/checkpoints/2026-12-05.pt",
+  "steps": 1500,
+  "total_steps": 1500,
+  "status": "complete",
+  "failure": null,
+  "seconds": 3.97,
+  "n_vertices": 8450,
+  "n_faces": 16384,
+  "n_stitches": 4225,
+  "iterations_per_step": 50,
+  "ms_per_iteration": 0.0529,
+  "steps_per_second": 377.8
+}
